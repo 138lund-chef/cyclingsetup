@@ -1,0 +1,195 @@
+import { language, localize, translate } from "./i18n.mjs";
+import { createTrainingPlan, trainingPlanCsv } from "./training-plan.mjs";
+import { sources, trainers } from "./data.mjs";
+import { estimateFtp, powerToWeight, powerZones, cassetteCompatibility, gearSpeed } from "./calculations.mjs";
+
+const links = [...document.querySelectorAll("[data-tool]")];
+const panel = document.querySelector("#tool-panel");
+const defaultTool = panel.dataset.initialTool ?? "ftp";
+const number = (name, label, value, min, max, step = 1) =>
+  `<label class="field">${label}<input name="${name}" type="number" inputmode="decimal" required min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+const select = (name, label, entries) =>
+  `<label class="field">${label}<select name="${name}">${entries.map(([key,value]) => `<option value="${key}">${value}</option>`).join("")}</select></label>`;
+const link = (url, label) => `<a href="${url}">${label}</a>`;
+const value = (label, answer) => `<div class="value-label">${label}</div><strong class="value">${answer}</strong>`;
+function table(columns, rows) {
+  return `<div class="table-wrap" role="region" aria-label="Results table" tabindex="0"><table><thead><tr>${columns.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+function trainingPlanResult(input) {
+  const plan = createTrainingPlan(input);
+  if (!plan) return "<p>Check your FTP, weekly hours and goal, then build your plan again.</p>";
+  const exportUrl = "data:text/csv;charset=utf-8," + encodeURIComponent(trainingPlanCsv(plan, translate));
+  return value("Your plan", plan.goal) +
+    `<p>${plan.weeks.length} weeks · ${plan.days} rides per week · up to ${new Intl.NumberFormat(language).format(plan.weeklyHours)} hours per week · ${plan.ftp} W FTP</p>
+    <a class="button plan-export" href="${exportUrl}" download="cycling-setup-training-plan.csv">Download CSV</a>
+    <div class="plan-weeks">${plan.weeks.map(week => `<details${week.week === 1 ? " open" : ""}>
+      <summary>Week ${week.week} <span>${week.recovery ? "Recovery" : "Build"} · ${week.minutes} min</span></summary>
+      <ul class="plan-rides">${week.rides.map(ride => `<li><strong>${ride.day} · ${ride.name}</strong>
+        <span>${ride.minutes} min</span><p>${ride.target}</p></li>`).join("")}</ul>
+    </details>`).join("")}</div>`;
+}
+
+const tools = {
+  ftp: {
+    title:"FTP Calculator",
+    intro:"Estimate functional threshold power from a 20-minute FTP test.",
+    fields:number("watts","20-minute average power (W)",260,1,2000,0.1),
+    button:"Calculate FTP",
+    note:`Uses 95% of average power from a paced 20-minute test. See the ${link(sources.ftp,"Zwift FTP test protocol")}.`,
+    render: input => value("Estimated FTP", `${Math.round(estimateFtp(Number(input.watts)))} W`)
+  },
+  plan: {
+    title:"Cycling Training Plan Builder",
+    intro:"Choose what you want to improve and how much time you have. Get a week-by-week cycling plan with watt targets.",
+    fields:select("goal","Training goal",[["five","Improve 5-minute power"],["ten","Improve 10-minute power"],["ftp","Raise FTP"],["endurance","Build endurance"],["custom","Custom effort duration"]]) +
+      number("effortMinutes","Target effort (min)",8,3,30) +
+      number("planFtp","Current FTP (W)",250,60,650) +
+      number("weekHours","Available hours per week",4,2.5,12,0.5) +
+      select("rideDays","Rides per week",[["3","3 rides"],["2","2 rides"],["4","4 rides"]]) +
+      select("planWeeks","Plan length",[["4","4 weeks"],["6","6 weeks"],["8","8 weeks"]]),
+    configure: form => {
+      const goal = form.elements.namedItem("goal");
+      const effort = form.elements.namedItem("effortMinutes");
+      const toggleEffort = () => {
+        effort.disabled = goal.value !== "custom";
+        effort.closest("label").hidden = effort.disabled;
+      };
+      toggleEffort();
+      goal.addEventListener("change", toggleEffort);
+    },
+    button:"Build plan",
+    empty:"Set your goal, then build your plan.",
+    note:`Designed for riders already training regularly. The days are examples. Leave an easy day or rest day after intervals. Repeat a build week if it feels too demanding. Power targets use FTP as a reference, informed by ${link(sources.zones,"Coggan’s cycling power levels")}.`,
+    render:trainingPlanResult
+  },
+  "power-weight": {
+    title:"Watts per Kilogram",
+    intro:"Compare cycling power relative to body weight using FTP or average power from a specific effort.",
+    fields:number("watts","Power (W)",250,1,2500,0.1) + number("weight","Rider weight",75,1,1000,0.1) + select("unit","Weight unit",[["kg","kg"],["lb","lb"]]),
+    button:"Calculate W/kg",
+    note:"Use body weight alone. Compare efforts of the same duration.",
+    render: input => {
+      const kg = Number(input.weight) * (input.unit === "lb" ? 0.45359237 : 1);
+      if (kg < 15 || kg > 350) return "<p>Enter a rider weight between 15 and 350 kg (about 33.1–771.6 lb).</p>";
+      return value("Power-to-weight ratio", `${new Intl.NumberFormat(language,{minimumFractionDigits:2,maximumFractionDigits:2}).format(powerToWeight(Number(input.watts), Number(input.weight), input.unit))} W/kg`);
+    }
+  },
+  "power-zones": {
+    title:"Training Zone Calculator",
+    intro:"Turn FTP into whole-watt training zones using Coggan’s seven-level framework.",
+    fields:number("ftp","FTP (W)",247,20,1000),
+    button:"Calculate zones",
+    note:`Percentage cut-offs are rounded down so watt ranges are continuous. Sprint power has no fixed FTP target. See ${link(sources.zones,"Coggan’s training levels")}.`,
+    render: input => table(["Zone","Target power"],powerZones(Number(input.ftp)))
+  },
+  gearing: {
+    title:"Bike Gear Ratio Calculator",
+    intro:"Compare two rear sprockets at the same cadence and wheel size.",
+    fields:number("chainring","Chainring (teeth)",35,20,70) +
+      number("firstSprocket","First sprocket (teeth)",30,9,60) +
+      number("secondSprocket","Second sprocket (teeth)",36,9,60) +
+      number("circumference","Wheel circumference (mm)",2136,1000,3000) +
+      number("cadence","Cadence (rpm)",90,20,160),
+    button:"Compare gearing",
+    note:"This is theoretical speed while pedalling; it does not estimate power demand, gradient or component compatibility.",
+    render: input => {
+      const first = gearSpeed(Number(input.chainring),Number(input.firstSprocket),Number(input.circumference),Number(input.cadence));
+      const second = gearSpeed(Number(input.chainring),Number(input.secondSprocket),Number(input.circumference),Number(input.cadence));
+      const f = (v, digits=2) => new Intl.NumberFormat(language,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(v);
+      return table(["Metric",input.chainring + "/" + input.firstSprocket,input.chainring + "/" + input.secondSprocket],[
+        ["Gear ratio",f(first.ratio),f(second.ratio)],
+        ["Distance per pedal revolution (m)",f(first.development),f(second.development)],
+        ["Speed (km/h)",f(first.kmh,1),f(second.kmh,1)],
+        ["Speed (mph)",f(first.mph,1),f(second.mph,1)],
+        ["Cadence at the first gear's speed (rpm)",f(Number(input.cadence),1),f(Number(input.cadence)*Number(input.secondSprocket)/Number(input.firstSprocket),1)]
+      ]);
+    }
+  },
+  cassette: {
+    title:"Cassette Compatibility Checker",
+    intro:"Check a SRAM Rival XG-1250 cassette on a rear wheel or a supported direct-drive trainer.",
+    fields:select("mount","Where will it go?",[["wheel","Rear wheel"],...Object.entries(trainers).map(([id,trainer]) => [id,trainer.name])]) +
+      select("freehub","Installed freehub",[["unknown","Not sure"],["xdr","SRAM XDR"],["hg","Shimano HG"],["xd","SRAM XD"],["other","Other freehub"]]) +
+      select("size","Cassette range",[["30","10–30 T"],["36","10–36 T"]]) +
+      select("derailleur","SRAM road AXS rear derailleur",[["unknown","Unknown model"],["33","33 T max (supported road model)"],["36","36 T max (supported road model)"]]) +
+      select("axle","Bike rear axle",[["unknown","Not sure or other standard"],["qr","130/135 mm quick release"],["142","12 × 142 mm thru-axle"],["148","12 × 148 mm thru-axle"]]),
+    configure: form => {
+      const axle = form.elements.namedItem("axle");
+      const mount = form.elements.namedItem("mount");
+      const toggleAxle = () => {
+        axle.disabled = mount.value === "wheel";
+        axle.closest("label").hidden = axle.disabled;
+      };
+      toggleAxle();
+      mount.addEventListener("change", toggleAxle);
+    },
+    button:"Check compatibility",
+    note:`For the XG-1250 (CS-XG-1250-D1) and supported SRAM 12-speed road AXS derailleurs. See ${link(sources.cassette,"SRAM cassette specs")}, ${link(sources.derailleur,"SRAM derailleur limits")} and the ${link("./guides/sram-rival-xg-1250","XG-1250 setup guide")}.`,
+    render: input => {
+      const [status, messages] = cassetteCompatibility(input.freehub,input.size,input.derailleur,input.mount,input.axle);
+      const trainer = Object.hasOwn(trainers,input.mount) ? trainers[input.mount] : null;
+      const trainerSource = input.mount === "core2" ? sources.coreDrivetrain : trainer?.source;
+      const reference = trainerSource ? `<p class="note">${link(trainerSource,"Trainer manufacturer compatibility details")}</p>` : "";
+      return value("Compatibility",status) + `<ul class="checks">${messages.map(message => `<li>${message}</li>`).join("")}</ul>` + reference;
+    }
+  },
+  trainers: {
+    title:"Smart Trainer Comparison",
+    intro:"Compare direct-drive trainer specifications and the hardware your bike needs.",
+    fields:select("first","First trainer",Object.entries(trainers).map(([id,t]) => [id,t.name])) + select("second","Second trainer",Object.entries(trainers).reverse().map(([id,t]) => [id,t.name])),
+    button:"Compare trainers",
+    note:`Peak-power ratings may use different test speeds. For setup differences, see the ${link("./guides/kickr-core-2-vs-suito-t","KICKR CORE 2 vs Elite Suito-T guide")}.`,
+    render: input => {
+      if (input.first === input.second) return "<p>Choose two different trainers to compare.</p>";
+      const a = trainers[input.first];
+      const b = trainers[input.second];
+      return table(["Specification",a.name,b.name],[
+        ["Maximum power",a.power,b.power],["Simulated gradient",a.grade,b.grade],["Claimed accuracy",a.accuracy,b.accuracy],
+        ["Axle adapters",a.included,b.included],["Cassette in the box",a.cassette,b.cassette],["SRAM XDR",a.xdr,b.xdr],
+        ["Source",link(a.source,"Manufacturer specifications"),link(b.source,"Manufacturer specifications")]
+      ]);
+    }
+  }
+};
+
+function mount(id, focusHeading = false) {
+  const tool = tools[id];
+  for (const linkElement of links) {
+    if (linkElement.dataset.tool === id) linkElement.setAttribute("aria-current","true");
+    else linkElement.removeAttribute("aria-current");
+  }
+  panel.innerHTML = `<h3 id="active-title" tabindex="-1">${tool.title}</h3><p class="intro">${tool.intro}</p>
+    <form aria-labelledby="active-title">${tool.fields}<button class="button">${tool.button}</button></form>
+    <div class="result" aria-live="polite">${tool.empty ? `<p>${tool.empty}</p>` : ""}</div><p class="note">${tool.note}</p>`;
+  localize(panel);
+  const form = panel.querySelector("form");
+  const result = panel.querySelector(".result");
+  tool.configure?.(form);
+  const update = () => {
+    result.innerHTML = tool.render(Object.fromEntries(new FormData(form)));
+    localize(result);
+  };
+  form.addEventListener("submit", event => { event.preventDefault(); update(); });
+  if (!tool.empty) update();
+  if (focusHeading) panel.querySelector("h3").focus({preventScroll:true});
+}
+const currentTool = () => {
+  const hash = location.hash.slice(1);
+  return Object.hasOwn(tools,hash) ? hash : null;
+};
+for (const linkElement of links) {
+  if (!linkElement.getAttribute("href").startsWith("#")) continue;
+  linkElement.addEventListener("click", event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const id = linkElement.dataset.tool;
+    if (currentTool() !== id) history.pushState(null,"",`#${id}`);
+    mount(id,true);
+    if (matchMedia("(max-width: 740px)").matches) panel.scrollIntoView({block:"start"});
+  });
+}
+window.addEventListener("popstate",() => mount(currentTool() ?? defaultTool));
+const initialTool = currentTool();
+mount(initialTool ?? defaultTool);
+if (initialTool) requestAnimationFrame(() => panel.scrollIntoView({block:"start",behavior:"instant"}));
