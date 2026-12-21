@@ -30,6 +30,14 @@ function intervalSession(ftp, effort, progression, availableMinutes) {
   const recovery = reps > 1 ? ` ${easyBetween} min easy between efforts.` : "";
   return {
     name: "Intervals",
+    blocks: [
+      {type:"Warmup", minutes:warmup, low:0.45, high:0.75},
+      ...Array.from({length:reps}, (_,i)=>[
+        {type:"SteadyState", minutes:intervalLength, power:intensity[0]},
+        ...(i < reps-1 ? [{type:"SteadyState", minutes:easyBetween, power:0.5}] : [])
+      ]).flat(),
+      {type:"Cooldown", minutes:cooldown, low:0.6, high:0.4}
+    ],
     minutes: warmup + cooldown + reps * intervalLength + (reps - 1) * easyBetween,
     target: `${reps} × ${intervalLength} min at ${wattRange(ftp, ...intensity)}.${recovery} Include ${warmup} min warm-up and ${cooldown} min cool-down. Start at the lower end.`
   };
@@ -49,12 +57,13 @@ function weekRides({ftp, days, minutes, effort, progression, recovery}) {
   return days.map(day => {
     if (day === "Tuesday" && intervals) return { day, ...intervals };
     if (recovery || day === "Sunday") {
-      return { day, name: "Easy spin", minutes: day === "Saturday" ? longRide : shortRide, target: `Keep pressure light, around ${wattRange(ftp, 0.45, 0.55)}.` };
+      return { day, name: "Easy spin", minutes: day === "Saturday" ? longRide : shortRide, blocks:[{type:"SteadyState", minutes:day === "Saturday" ? longRide : shortRide, power:0.50}], target: `Keep pressure light, around ${wattRange(ftp, 0.45, 0.55)}.` };
     }
     return {
       day,
       name: day === "Saturday" ? "Long endurance ride" : "Endurance ride",
       minutes: day === "Saturday" ? longRide : shortRide,
+      blocks:[{type:"SteadyState",minutes:day === "Saturday" ? longRide : shortRide,power:0.63}],
       target: `Ride at ${wattRange(ftp, 0.56, 0.70)}. Keep the effort conversational.`
     };
   });
@@ -99,4 +108,48 @@ export function trainingPlanCsv(plan, translate = value => value) {
     }
   }
   return rows.map(row => row.map(value => `"${String(translate(value)).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+}
+
+export function workoutZwo(ride, week, translate = x => x) {
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[c]);
+  const name = `${translate("Week")} ${week} - ${translate(ride.day)} - ${translate(ride.name)}`;
+  const blocks = ride.blocks.map(b => b.type === "SteadyState"
+    ? `<SteadyState Duration="${b.minutes*60}" Power="${b.power}"/>`
+    : `<${b.type} Duration="${b.minutes*60}" PowerLow="${b.low}" PowerHigh="${b.high}"/>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<workout_file><author>Cycling Setup</author><name>${escape(name)}</name><description>${escape(translate(ride.target))}</description><sportType>bike</sportType><workout>\n${blocks}\n</workout></workout_file>`;
+}
+
+// Small uncompressed ZIP writer for the plan's text workout files. Keeping
+// it dependency-free avoids a third-party CDN or build step.
+export function workoutZip(plan, translate = x => x) {
+  const encoder=new TextEncoder(), chunks=[], central=[];
+  let offset=0, centralSize=0;
+  const crc32=bytes=>{
+    let crc=0xffffffff;
+    for(const byte of bytes){
+      crc^=byte;
+      for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    return (crc^0xffffffff)>>>0;
+  };
+  const make=size=>{const bytes=new Uint8Array(size);return [bytes,new DataView(bytes.buffer)];};
+  for(const week of plan.weeks)for(const ride of week.rides){
+    const name=encoder.encode(`cycling-setup-week-${week.week}-${ride.day.toLowerCase()}.zwo`);
+    const data=encoder.encode(workoutZwo(ride,week.week,translate));
+    const crc=crc32(data);
+    const [local,l]=make(30+name.length);
+    l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);
+    l.setUint16(12,33,true);l.setUint32(14,crc,true);l.setUint32(18,data.length,true);l.setUint32(22,data.length,true);l.setUint16(26,name.length,true);
+    local.set(name,30);
+    const [entry,c]=make(46+name.length);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);
+    c.setUint16(14,33,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+    entry.set(name,46);central.push(entry);centralSize+=entry.length;
+    chunks.push(local,data);offset+=local.length+data.length;
+  }
+  const [end,e]=make(22);
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,central.length,true);e.setUint16(10,central.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+  const bytes=new Uint8Array(offset+centralSize+end.length);
+  let pos=0;for(const part of [...chunks,...central,end]){bytes.set(part,pos);pos+=part.length;}
+  return bytes;
 }

@@ -30,3 +30,10 @@
 - Test interactive calculator outputs, invalid values, mobile layout, language navigation, CSV export and relevant links in all four languages.
 - Review git diff and check that unintended files, secrets, temporary files and credentials were not committed.
 - Report which checks were actually run, what changed, and any unverified limitations. Provide the pull request and preview links when available.
+
+## Enhancement modules and tests
+- Device-only profile storage is in `dist/profile.mjs`; session FTP and explicit profile persistence are separate. Preserve the clear-profile action and privacy disclosure.
+- New tool definitions reside in `dist/extra-tools.mjs`; physics and proportional pressure calculations are in `dist/calculations.mjs`. Pressure estimates require a verified reference for unchanged equipment and must refuse values beyond manufacturer limits.
+- ZWO and ZIP are generated from the same structured workout blocks as the training plan. Verify duration totals and sample imports.
+- Affiliate configuration is intentionally empty in `dist/affiliate-links.mjs`. Do not invent prices, URLs, ratings, commissions, or provider accounts.
+- Run `node --test tests/calculations.test.mjs`, `python3 tests/check-seo.py`, and the four language render tests in README. Run the browser smoke test on a real preview before merging.
