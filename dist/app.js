@@ -1,7 +1,11 @@
 import { language, localize, translate } from "./i18n.mjs";
-import { createTrainingPlan, trainingPlanCsv } from "./training-plan.mjs";
+import { createTrainingPlan, trainingPlanCsv, workoutZwo, workoutZip } from "./training-plan.mjs";
 import { sources, trainers } from "./data.mjs";
 import { estimateFtp, powerToWeight, powerZones, cassetteCompatibility, gearSpeed } from "./calculations.mjs";
+
+import { getProfile, getFtp, rememberFtp } from "./profile.mjs";
+import { extraTools } from "./extra-tools.mjs";
+import { affiliateLink, affiliateDisclosure } from "./affiliate-links.mjs";
 
 const links = [...document.querySelectorAll("[data-tool]")];
 const panel = document.querySelector("#tool-panel");
@@ -20,13 +24,18 @@ function trainingPlanResult(input) {
   const plan = createTrainingPlan(input);
   if (!plan) return "<p>Check your FTP, weekly hours and goal, then build your plan again.</p>";
   const exportUrl = "data:text/csv;charset=utf-8," + encodeURIComponent(trainingPlanCsv(plan, translate));
+  const zip = workoutZip(plan, translate);
+  const zipUrl = "data:application/zip;base64," + btoa(Array.from(zip,b=>String.fromCharCode(b)).join(""));
   return value("Your plan", plan.goal) +
     `<p>${plan.weeks.length} weeks · ${plan.days} rides per week · up to ${new Intl.NumberFormat(language).format(plan.weeklyHours)} hours per week · ${plan.ftp} W FTP</p>
-    <a class="button plan-export" href="${exportUrl}" download="cycling-setup-training-plan.csv">Download CSV</a>
+    <div class="result-actions"><a class="button plan-export" href="${exportUrl}" download="cycling-setup-training-plan.csv">Download CSV</a><a class="button secondary" href="${zipUrl}" download="cycling-setup-zwift-workouts.zip">Download all ZWO (ZIP)</a> <a href="https://support.zwift.com/en_us/-ryGOTVEPs">How to import ZWO workouts</a></div>
+    <p class="note">Each ride has a ZWO download with power targets based on FTP. Check the FTP in Zwift before riding.</p>
+    <div class="week-chart" aria-label="Weekly training minutes">${plan.weeks.map(week => `<div class="week-bar"><span>Week ${week.week}</span><div class="bar-track" aria-hidden="true"><span class="bar-fill ${week.recovery?"recovery":""}" style="width:${week.minutes/(plan.weeklyHours*60)*100}%"></span></div><strong>${week.minutes} min</strong></div>`).join("")}</div>
     <div class="plan-weeks">${plan.weeks.map(week => `<details${week.week === 1 ? " open" : ""}>
       <summary>Week ${week.week} <span>${week.recovery ? "Recovery" : "Build"} · ${week.minutes} min</span></summary>
       <ul class="plan-rides">${week.rides.map(ride => `<li><strong>${ride.day} · ${ride.name}</strong>
-        <span>${ride.minutes} min</span><p>${ride.target}</p></li>`).join("")}</ul>
+        <span>${ride.minutes} min</span><p>${ride.target}</p>
+        <a class="ride-download" href="data:application/xml;charset=utf-8,${encodeURIComponent(workoutZwo(ride, week.week, translate))}" download="cycling-setup-week-${week.week}-${ride.day.toLowerCase()}.zwo">Download ZWO</a></li>`).join("")}</ul>
     </details>`).join("")}</div>`;
 }
 
@@ -37,7 +46,8 @@ const tools = {
     fields:number("watts","20-minute average power (W)",260,1,2000,0.1),
     button:"Calculate FTP",
     note:`Uses 95% of average power from a paced 20-minute test. See the ${link(sources.ftp,"Zwift FTP test protocol")}.`,
-    render: input => value("Estimated FTP", `${Math.round(estimateFtp(Number(input.watts)))} W`)
+    render: input => value("Estimated FTP", `${Math.round(estimateFtp(Number(input.watts)))} W`) +
+      `<div class="result-actions"><a class="button" href="/cycling-training-zone-calculator">Training Zones</a><a href="/cycling-training-plan-builder">Training Plan Builder</a><a href="/watts-per-kilogram-calculator">Watts per Kilogram</a></div><p class="note">Calculate FTP to carry the result to your other tools in this browser session.</p>`
   },
   plan: {
     title:"Cycling Training Plan Builder",
@@ -81,7 +91,13 @@ const tools = {
     fields:number("ftp","FTP (W)",247,20,1000),
     button:"Calculate zones",
     note:`Percentage cut-offs are rounded down so watt ranges are continuous. Sprint power has no fixed FTP target. See ${link(sources.zones,"Coggan’s training levels")}.`,
-    render: input => table(["Zone","Target power"],powerZones(Number(input.ftp)))
+    render: input => {
+      const zones=powerZones(Number(input.ftp));
+      const ranges=["0–55%",">55–75%",">75–90%",">90–105%",">105–120%",">120%","—"];
+      const ends=[55,75,90,105,120,150,0];
+      return `<div class="zone-chart">${zones.map(([name,target],i)=>`<div class="zone-row"><strong>${name}</strong><span>${ranges[i]}</span><div class="bar-track" aria-hidden="true"><span class="bar-fill zone-${i+1}" style="width:${ends[i]/150*100}%"></span></div><span>${target}</span></div>`).join("")}</div>
+        <p class="note">Bars show upper boundaries relative to 150% FTP. Zone 6 is open-ended and Zone 7 has no FTP target.</p>`;
+    }
   },
   gearing: {
     title:"Bike Gear Ratio Calculator",
@@ -144,13 +160,16 @@ const tools = {
       if (input.first === input.second) return "<p>Choose two different trainers to compare.</p>";
       const a = trainers[input.first];
       const b = trainers[input.second];
+      const offerA=affiliateLink(input.first),offerB=affiliateLink(input.second);
       return table(["Specification",a.name,b.name],[
         ["Maximum power",a.power,b.power],["Simulated gradient",a.grade,b.grade],["Claimed accuracy",a.accuracy,b.accuracy],
         ["Axle adapters",a.included,b.included],["Cassette in the box",a.cassette,b.cassette],["SRAM XDR",a.xdr,b.xdr],
-        ["Source",link(a.source,"Manufacturer specifications"),link(b.source,"Manufacturer specifications")]
-      ]);
+        ["Source",link(a.source,"Manufacturer specifications"),link(b.source,"Manufacturer specifications")],
+        ...(offerA||offerB ? [["Shop offer",offerA||"No offer",offerB||"No offer"]] : [])
+      ])+(offerA||offerB?affiliateDisclosure():"");
     }
-  }
+  },
+  ...extraTools({number,select,link,value,table})
 };
 
 function mount(id, focusHeading = false) {
@@ -159,20 +178,64 @@ function mount(id, focusHeading = false) {
     if (linkElement.dataset.tool === id) linkElement.setAttribute("aria-current","true");
     else linkElement.removeAttribute("aria-current");
   }
-  panel.innerHTML = `<h3 id="active-title" tabindex="-1">${tool.title}</h3><p class="intro">${tool.intro}</p>
+  panel.innerHTML = `<h2 id="active-title" tabindex="-1">${tool.title}</h2><p class="intro">${tool.intro}</p>
     <form aria-labelledby="active-title">${tool.fields}<button class="button">${tool.button}</button></form>
     <div class="result" aria-live="polite">${tool.empty ? `<p>${tool.empty}</p>` : ""}</div><p class="note">${tool.note}</p>`;
   localize(panel);
   const form = panel.querySelector("form");
   const result = panel.querySelector(".result");
   tool.configure?.(form);
+  const profile=getProfile(), ftp=getFtp();
+  const prefill=(name,v)=>{const field=form.elements.namedItem(name);if(field && v!=null && v!=="" && (!field.min||v>=Number(field.min)) && (!field.max||v<=Number(field.max)))field.value=String(v);};
+  if(id==="power-zones") prefill("ftp",ftp);
+  if(id==="plan"){
+    if(ftp!=null&&(ftp<60||ftp>650)){
+      form.elements.planFtp.value="";
+      result.innerHTML="<p>"+translate("Your stored FTP is outside the training plan's supported range. Enter an FTP between 60 and 650 W.")+"</p>";
+    }else prefill("planFtp",ftp);
+  }
+  if(id==="power-weight"){prefill("watts",ftp);prefill("weight",profile.weight);}
+  if(id==="climbing"||id==="pressure"){if(profile.weight&&profile.bikeWeight)prefill("totalKg",Number((profile.weight+profile.bikeWeight).toFixed(1)));}
+  if(id==="climbing") prefill("watts",ftp);
+  if(id==="pressure") prefill("tyreWidth",profile.tyreWidth);
+  if(id==="gearing"){prefill("chainring",profile.chainring);prefill("firstSprocket",profile.sprocket);}
+  if(id==="cassette"){prefill("freehub",profile.freehub);prefill("axle",profile.axle);}
+  if(id==="trainers"&&["core2","suito"].includes(profile.trainer)){
+    form.elements.first.value=profile.trainer;
+    form.elements.second.value=profile.trainer==="core2"?"suito":"core2";
+  }
+  const validation = document.createElement("p");
+  validation.className="validation-message";validation.setAttribute("role","alert");validation.hidden=true;
+  form.after(validation);
+  form.addEventListener("invalid",event=>{
+    event.target.setAttribute("aria-invalid","true");
+    validation.textContent=translate("Check the highlighted field. Enter a value within the permitted range.");
+    validation.hidden=false;
+  },true);
+  form.addEventListener("input",event=>{
+    if(event.target.validity?.valid)event.target.removeAttribute("aria-invalid");
+    if([...form.elements].every(el=>!el.validity||el.validity.valid))validation.hidden=true;
+  });
+  form.addEventListener("profile-cleared",event=>{
+    result.innerHTML="<p>"+translate(event.detail?"Saved setup cleared.":"Storage is not available in this browser.")+"</p>";
+  });
   const update = () => {
     result.innerHTML = tool.render(Object.fromEntries(new FormData(form)));
     localize(result);
   };
-  form.addEventListener("submit", event => { event.preventDefault(); update(); });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    let input=Object.fromEntries(new FormData(form));
+    validation.hidden=true;
+    update();
+    if(id==="ftp") {
+      const saved=rememberFtp(estimateFtp(Number(input.watts)));
+      const note=result.querySelector(".note");
+      if(note) note.textContent=translate(saved?"FTP carried to the other tools in this browser session.":"FTP cannot be carried to other tools (outside the supported range or storage unavailable).");
+    }
+  });
   if (!tool.empty) update();
-  if (focusHeading) panel.querySelector("h3").focus({preventScroll:true});
+  if (focusHeading) panel.querySelector("h2").focus({preventScroll:true});
 }
 const currentTool = () => {
   const hash = location.hash.slice(1);

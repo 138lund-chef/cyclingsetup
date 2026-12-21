@@ -56,3 +56,35 @@ export function gearSpeed(chainring, sprocket, circumferenceMm, cadence) {
   const kmh = development * cadence * 60 / 1000;
   return { ratio, development, kmh, mph: kmh / 1.609344 };
 }
+
+// Constant-gradient, still-air estimate: wheel power balances gravity,
+// rolling resistance and aerodynamic drag. No acceleration or drafting.
+export function climbingEstimate({watts, totalKg, gradient, distanceKm, cda = 0.32, crr = 0.004, efficiency = 0.975, airDensity = 1.225}) {
+  const values = [watts,totalKg,gradient,distanceKm,cda,crr,efficiency,airDensity];
+  if (!values.every(Number.isFinite) || watts <= 0 || totalKg <= 0 || gradient < 0 || gradient > 30 || distanceKm <= 0 || cda <= 0 || crr < 0 || efficiency <= 0 || efficiency > 1 || airDensity <= 0) return null;
+  const theta = Math.atan(gradient / 100);
+  const constant = totalKg * 9.80665 * (Math.sin(theta) + crr * Math.cos(theta));
+  const drag = 0.5 * airDensity * cda;
+  let low = 0, high = Math.cbrt(watts * efficiency / drag);
+  for (let i=0;i<80;i++) {
+    const speed = (low + high) / 2;
+    if (constant * speed + drag * speed ** 3 < watts * efficiency) low = speed;
+    else high = speed;
+  }
+  const speed = (low + high) / 2;
+  return { kmh: speed * 3.6, minutes: distanceKm * 1000 / speed / 60, elevationM: distanceKm * 1000 * Math.sin(theta) };
+}
+
+// Relative load adjustment ONLY for unchanged tyres/rims, surface, casing and
+// front/rear weight distribution. Reference must be supplied by the user from
+// their equipment-specific guidance. No invented universal pressure curve.
+export function relativeTyrePressure({totalKg, referenceKg, frontBar, rearBar, minBar, maxBar}) {
+  if (![totalKg,referenceKg,frontBar,rearBar,minBar,maxBar].every(Number.isFinite) ||
+      totalKg <= 0 || referenceKg <= 0 || minBar <= 0 || maxBar < minBar ||
+      [frontBar,rearBar].some(v=>v < minBar || v > maxBar)) return null;
+  const factor = totalKg / referenceKg;
+  if (factor < 0.8 || factor > 1.2) return null;
+  const front = frontBar * factor, rear = rearBar * factor;
+  if ([front,rear].some(v => v < minBar || v > maxBar)) return null;
+  return {frontBar:front, rearBar:rear, frontPsi:front*14.5037738, rearPsi:rear*14.5037738};
+}

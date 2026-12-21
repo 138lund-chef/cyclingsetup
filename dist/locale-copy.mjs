@@ -405,4 +405,174 @@ Distance per pedal revolution (m)¦Entfaltung pro Kurbelumdrehung (m)¦Desarroll
 Speed (km/h)¦Geschwindigkeit (km/h)¦Velocidad (km/h)¦Hastighed (km/t)
 Speed (mph)¦Geschwindigkeit (mph)¦Velocidad (mph)¦Hastighed (mph)
 Cadence at the first gear's speed (rpm)¦Trittfrequenz bei Tempo des ersten Gangs (U/min)¦Cadencia a la velocidad del primer desarrollo (rpm)¦Kadence ved første gears hastighed (omdr./min)
+
+My Cycling Setup¦Mein Cycling Setup¦Mi configuración de ciclismo¦Mit Cycling Setup
+Save the numbers and equipment you use most. No account needed.¦Speichere deine wichtigsten Werte und deine Ausrüstung. Kein Konto nötig.¦Guarda tus cifras y material habituales. Sin cuenta.¦Gem dine vigtigste tal og dit udstyr. Ingen konto nødvendig.
+Bike model¦Fahrradmodell¦Modelo de bicicleta¦Cykelmodel
+Rider weight (kg)¦Fahrergewicht (kg)¦Peso del ciclista (kg)¦Ryttervægt (kg)
+Bike and gear weight (kg)¦Gewicht von Rad und Ausrüstung (kg)¦Peso de bicicleta y equipo (kg)¦Cykel og udstyr (kg)
+Rear sprocket (teeth)¦Ritzel (Zähne)¦Piñón trasero (dientes)¦Bageste tandhjul (tænder)
+Measured tyre width (mm)¦Gemessene Reifenbreite (mm)¦Ancho real del neumático (mm)¦Målt dækbredde (mm)
+Smart trainer¦Smart-Trainer¦Rodillo inteligente¦Hometrainer
+Not specified¦Nicht angegeben¦Sin especificar¦Ikke angivet
+Other trainer¦Anderer Trainer¦Otro rodillo¦Anden hometrainer
+Clear saved setup¦Gespeichertes Setup löschen¦Borrar configuración guardada¦Slet gemt setup
+Save setup¦Setup speichern¦Guardar configuración¦Gem setup
+Your setup stays on this device. Save it to reuse your values across the tools.¦Dein Setup bleibt auf diesem Gerät. Speichere es zur Wiederverwendung in den Tools.¦Tu configuración permanece en este dispositivo. Guárdala para reutilizar los valores.¦Dit setup bliver på denne enhed. Gem det for at genbruge værdierne i værktøjerne.
+Your setup is stored in this browser, not in an online account. Clear it at any time. See¦Dein Setup bleibt in diesem Browser, nicht in einem Online-Konto. Lösche es jederzeit. Siehe¦Tu configuración se guarda en este navegador, no en una cuenta. Bórrala cuando quieras. Consulta¦Dit setup gemmes i denne browser, ikke på en onlinekonto. Slet det når som helst. Se
+Saved¦Gespeichert¦Guardado¦Gemt
+Your setup is ready¦Dein Setup ist bereit¦Tu configuración está lista¦Dit setup er klar
+Storage is not available in this browser. Your setup could not be saved.¦Der Browserspeicher ist nicht verfügbar. Dein Setup konnte nicht gespeichert werden.¦El almacenamiento del navegador no está disponible. No se pudo guardar tu configuración.¦Browserlager er ikke tilgængeligt. Dit setup kunne ikke gemmes.
+Saved setup cleared.¦Gespeichertes Setup gelöscht.¦Configuración guardada borrada.¦Gemt setup slettet.
+Storage is not available in this browser.¦Der Browserspeicher ist nicht verfügbar.¦El almacenamiento del navegador no está disponible.¦Browserlager er ikke tilgængeligt.
+Climbing Calculator¦Bergzeit-Rechner¦Calculadora de subida¦Stigningsberegner
+Estimate speed and time on a steady climb using your power and total system weight.¦Schätze Tempo und Zeit an einer gleichmäßigen Steigung anhand von Leistung und Gesamtgewicht.¦Estima velocidad y tiempo en una subida constante a partir de potencia y peso total.¦Estimér fart og tid på en jævn stigning ud fra watt og samlet vægt.
+Rider, bike and gear (kg)¦Fahrer, Rad und Ausrüstung (kg)¦Ciclista, bicicleta y equipo (kg)¦Rytter, cykel og udstyr (kg)
+Average gradient (%)¦Mittlere Steigung (%)¦Pendiente media (%)¦Gennemsnitlig stigning (%)
+Climb distance (km)¦Anstiegslänge (km)¦Distancia de subida (km)¦Stigningens længde (km)
+Drag area (m²)¦Stirnfläche CdA (m²)¦Área de resistencia (m²)¦Luftmodstandsareal (m²)
+Rolling resistance (Crr)¦Rollwiderstand (Crr)¦Resistencia a la rodadura (Crr)¦Rullemodstand (Crr)
+Estimate climb¦Anstieg berechnen¦Estimar subida¦Beregn stigning
+Assumes steady power, no wind or stops, standard air density and 97.5% drivetrain efficiency. Real times vary.¦Annahme: konstante Leistung, kein Wind oder Halt, Standard-Luftdichte und 97,5 % Antriebswirkungsgrad. Reale Zeiten variieren.¦Supone potencia constante, sin viento ni paradas, densidad de aire estándar y eficiencia de transmisión del 97,5 %. Los tiempos reales varían.¦Antager jævn effekt, ingen vind eller stop, standard lufttæthed og 97,5 % transmissionseffektivitet. Reelle tider varierer.
+Cycling power model¦Radleistungsmodell¦Modelo de potencia ciclista¦Model for cykeleffekt
+Estimated speed¦Geschätztes Tempo¦Velocidad estimada¦Estimeret fart
+Estimated time¦Geschätzte Zeit¦Tiempo estimado¦Estimeret tid
+Elevation gain¦Höhengewinn¦Desnivel positivo¦Højdemeter
+Tyre Pressure Calculator¦Reifendruck-Rechner¦Calculadora de presión de neumáticos¦Dæktryksberegner
+Adjust a verified manufacturer pressure for a small change in total system weight on the same setup.¦Passe den geprüften Herstellerdruck bei einer kleinen Änderung des Gesamtgewichts am gleichen Setup an.¦Ajusta una presión verificada por el fabricante ante un pequeño cambio de peso total con el mismo montaje.¦Tilpas et verificeret producenttryk ved en lille ændring i samlet vægt på samme setup.
+Reference total weight (kg)¦Referenz-Gesamtgewicht (kg)¦Peso total de referencia (kg)¦Samlet referencevægt (kg)
+Tyre and rim setup¦Reifen- und Felgentyp¦Montaje de neumático y llanta¦Dæk- og fælgtype
+Hooked rim, with tube¦Hakenfelge mit Schlauch¦Llanta con gancho, con cámara¦Fælg med krog og slange
+Hooked rim, tubeless¦Hakenfelge, tubeless¦Llanta con gancho, tubeless¦Fælg med krog, tubeless
+Hookless rim, approved tubeless¦Hookless-Felge, freigegebenes Tubeless¦Llanta hookless, tubeless aprobado¦Hookless-fælg, godkendt tubeless
+Riding surface¦Fahrbahn¦Superficie de rodaje¦Underlag
+Smooth asphalt¦Glatter Asphalt¦Asfalto liso¦Glat asfalt
+Rough asphalt¦Rauer Asphalt¦Asfalto rugoso¦Grov asfalt
+Wet road¦Nasse Straße¦Carretera mojada¦Våd vej
+Manufacturer reference front (bar)¦Hersteller-Referenz vorne (bar)¦Referencia del fabricante delante (bar)¦Producentens reference foran (bar)
+Manufacturer reference rear (bar)¦Hersteller-Referenz hinten (bar)¦Referencia del fabricante detrás (bar)¦Producentens reference bagpå (bar)
+Highest permitted minimum (bar)¦Höchster zulässiger Mindestdruck (bar)¦Mínimo permitido más alto (bar)¦Højeste tilladte minimum (bar)
+Lowest permitted maximum (bar)¦Niedrigster zulässiger Höchstdruck (bar)¦Máximo permitido más bajo (bar)¦Laveste tilladte maksimum (bar)
+Estimate pressure¦Druck schätzen¦Estimar presión¦Beregn tryk
+Enter the equipment-specific reference pressures and limits first.¦Gib zuerst die ausrüstungsspezifischen Referenzdrücke und Grenzen ein.¦Introduce primero las presiones de referencia y los límites del equipo.¦Indtast først de udstyrsspecifikke referencetryk og grænser.
+Use a reference for the same measured width, tyre casing, rim, surface and load distribution; confirm compatibility and pressure limits for both tyres and rims. This proportional estimate is not a universal recommendation. If unsure, use the¦Verwende eine Referenz für dieselbe gemessene Breite, Karkasse, Felge, Fahrbahn und Lastverteilung. Prüfe Kompatibilität und Druckgrenzen von Reifen und Felgen. Die proportionale Schätzung ist keine allgemeine Empfehlung. Im Zweifel nutze den¦Usa una referencia con el mismo ancho real, carcasa, llanta, superficie y distribución de carga. Confirma la compatibilidad y los límites de ambos neumáticos y llantas. Esta estimación proporcional no es universal. En caso de duda, consulta la¦Brug en reference for samme målte bredde, karkasse, fælg, underlag og vægtfordeling. Bekræft kompatibilitet og trykgrænser på dæk og fælge. Dette proportionale estimat er ikke en universel anbefaling. Ved tvivl, brug
+Zipp pressure guide¦Zipp-Druckratgeber¦guía de presión Zipp¦Zipps dæktryksguide
+Schwalbe pressure guidance¦Schwalbe-Druckhinweise¦guía de presión Schwalbe¦Schwalbes dæktryksvejledning
+or¦oder¦o¦eller
+No estimate: check the reference, tyre/rim limits and weight change. A change greater than 20% requires new equipment-specific guidance.¦Keine Schätzung: Prüfe Referenz, Reifen-/Felgengrenzen und Gewichtsänderung. Bei mehr als 20 % Änderung ist eine neue ausrüstungsspezifische Empfehlung nötig.¦Sin estimación: revisa la referencia, los límites del equipo y el cambio de peso. Un cambio superior al 20 % requiere nuevas indicaciones específicas.¦Intet estimat: Kontrollér reference, dæk-/fælggrænser og vægtændring. En ændring over 20 % kræver ny udstyrsspecifik vejledning.
+Wheel¦Rad¦Rueda¦Hjul
+Pressure (bar)¦Druck (bar)¦Presión (bar)¦Tryk (bar)
+Pressure (psi)¦Druck (psi)¦Presión (psi)¦Tryk (psi)
+Front¦Vorne¦Delante¦Foran
+Rear¦Hinten¦Detrás¦Bagpå
+Verify the result against your manufacturer's guidance before riding.¦Prüfe das Ergebnis vor der Fahrt anhand der Herstelleranleitungen.¦Verifica el resultado con las instrucciones del fabricante antes de rodar.¦Kontrollér resultatet mod producentens vejledning før du cykler.
+Bike Upgrade Finder¦Fahrrad-Upgrade-Finder¦Buscador de mejoras para bicicleta¦Find cykelopgraderinger
+Prioritise upgrades based on your current setup, riding problem and budget.¦Priorisiere Upgrades nach Ausstattung, Bedarf und Budget.¦Prioriza mejoras según tu equipo, necesidad y presupuesto.¦Prioritér opgraderinger ud fra dit nuværende setup, behov og budget.
+Main priority¦Hauptpriorität¦Prioridad principal¦Hovedprioritet
+Comfort¦Komfort¦Comodidad¦Komfort
+Grip and reliability¦Grip und Zuverlässigkeit¦Agarre y fiabilidad¦Greb og driftssikkerhed
+Easier climbing¦Leichter bergauf¦Subir con más facilidad¦Lettere stigninger
+Indoor training¦Indoor-Training¦Entrenamiento en interior¦Indendørstræning
+Speed and efficiency¦Tempo und Effizienz¦Velocidad y eficiencia¦Fart og effektivitet
+Current condition¦Aktueller Zustand¦Estado actual¦Nuværende stand
+Worn or due for service¦Verschlissen oder wartungsfällig¦Desgastado o necesita revisión¦Slidt eller trænger til service
+Working standard equipment¦Funktionierende Standardausrüstung¦Equipo estándar en buen estado¦Velfungerende standardudstyr
+Already upgraded¦Bereits aufgerüstet¦Ya mejorado¦Allerede opgraderet
+Drivetrain¦Antrieb¦Transmisión¦Geargruppe
+Shimano road¦Shimano Rennrad¦Shimano carretera¦Shimano landevej
+SRAM road AXS¦SRAM Road AXS¦SRAM AXS carretera¦SRAM AXS landevej
+Other drivetrain¦Anderer Antrieb¦Otra transmisión¦Anden geargruppe
+Available budget¦Verfügbares Budget¦Presupuesto disponible¦Tilgængeligt budget
+Currency¦Währung¦Moneda¦Valuta
+Find upgrades¦Upgrades finden¦Buscar mejoras¦Find opgraderinger
+Choose your priorities and budget to see a suggested allocation.¦Wähle Prioritäten und Budget für einen Verteilungsvorschlag.¦Elige prioridades y presupuesto para ver una distribución sugerida.¦Vælg prioriteringer og budget for at se et forslag til fordeling.
+Budget allocations are planning suggestions, not shop prices. Inspect worn or damaged parts before riding and verify component fit. See¦Budgetanteile sind Planungsvorschläge, keine Ladenpreise. Prüfe verschlissene oder beschädigte Teile und die Passform vor der Fahrt. Siehe¦Los importes son sugerencias de planificación, no precios de tiendas. Revisa las piezas dañadas o gastadas antes de rodar y comprueba su ajuste. Consulta¦Budgetfordeling er planlægningsforslag, ikke butikspriser. Kontrollér slidte eller beskadigede dele før kørsel og tjek kompatibilitet. Se
+Check bike fit and contact points¦Sitzposition und Kontaktpunkte prüfen¦Comprobar posición y puntos de contacto¦Tjek cykeltilpasning og kontaktpunkter
+Adjust existing setup before buying.¦Vor dem Kauf vorhandene Einstellung anpassen.¦Ajusta lo que ya tienes antes de comprar.¦Tilpas eksisterende setup før køb.
+Handlebar tape and contact comfort¦Lenkerband und Kontaktkomfort¦Cinta de manillar y comodidad¦Styrbånd og kontaktkomfort
+Choose compatible materials and fit.¦Wähle passende Materialien und Maße.¦Elige materiales y ajuste compatibles.¦Vælg passende materialer og pasform.
+Tyres and pressure¦Reifen und Druck¦Neumáticos y presión¦Dæk og tryk
+Check clearance and permitted pressure.¦Freigängigkeit und erlaubten Druck prüfen.¦Comprueba el espacio y la presión permitida.¦Tjek frigang og tilladt tryk.
+Inspect tyres, brakes and drivetrain¦Reifen, Bremsen und Antrieb prüfen¦Revisar neumáticos, frenos y transmisión¦Kontrollér dæk, bremser og gear
+Replace worn or damaged safety-critical parts first.¦Sicherheitsrelevante verschlissene oder defekte Teile zuerst ersetzen.¦Sustituye primero las piezas de seguridad gastadas o dañadas.¦Udskift slidte eller beskadigede sikkerhedskritiske dele først.
+Repair kit¦Reparaturset¦Kit de reparación¦Reparationssæt
+Carry suitable spares for your setup.¦Nimm passende Ersatzteile mit.¦Lleva repuestos adecuados.¦Medbring passende reservedele.
+Tyre condition and pressure¦Reifenzustand und Druck¦Estado y presión de neumáticos¦Dækstand og tryk
+Verify rim compatibility and clearance.¦Felgenkompatibilität und Freigängigkeit prüfen.¦Verifica la compatibilidad y el espacio en la llanta.¦Kontrollér fælgkompatibilitet og frigang.
+Review current gearing¦Aktuelle Übersetzung prüfen¦Revisar desarrollo actual¦Gennemgå nuværende gearing
+Compare cadence and speed before changing parts.¦Trittfrequenz und Tempo vergleichen, bevor Teile gewechselt werden.¦Compara cadencia y velocidad antes de cambiar piezas.¦Sammenlign kadence og fart før udskiftning.
+Compatible cassette or chainring¦Passende Kassette oder Kettenblatt¦Casete o plato compatible¦Kompatibel kassette eller klinge
+Check derailleur capacity, chain length and freehub.¦Schaltwerkskapazität, Kettenlänge und Freilauf prüfen.¦Comprueba capacidad del cambio, longitud de cadena y núcleo.¦Tjek bagskifterkapacitet, kædelængde og kassettehus.
+Drivetrain service¦Antriebswartung¦Mantenimiento de transmisión¦Service af geargruppe
+Check wear before replacing components.¦Verschleiß prüfen, bevor Teile ersetzt werden.¦Comprueba el desgaste antes de sustituir componentes.¦Tjek slid før udskiftning af komponenter.
+Trainer compatibility¦Trainer-Kompatibilität¦Compatibilidad del rodillo¦Hometrainer-kompatibilitet
+Check axle, freehub and cassette first.¦Zuerst Achse, Freilauf und Kassette prüfen.¦Comprueba primero eje, núcleo y casete.¦Tjek aksel, kassettehus og kassette først.
+Fan and mat¦Ventilator und Matte¦Ventilador y esterilla¦Ventilator og måtte
+Prioritise cooling and a stable setup.¦Kühlung und stabilen Aufbau priorisieren.¦Prioriza refrigeración y montaje estable.¦Prioritér køling og stabil opsætning.
+Sensors or adapters¦Sensoren oder Adapter¦Sensores o adaptadores¦Sensorer eller adaptere
+Only buy parts required for your bike.¦Nur für dein Rad benötigte Teile kaufen.¦Compra solo las piezas necesarias para tu bicicleta.¦Køb kun dele, som din cykel kræver.
+Tyre condition and rolling resistance¦Reifenzustand und Rollwiderstand¦Estado del neumático y resistencia a la rodadura¦Dækstand og rullemodstand
+Check fit and pressure before buying.¦Passform und Druck vor dem Kauf prüfen.¦Comprueba ajuste y presión antes de comprar.¦Tjek pasform og tryk før køb.
+Clean and inspect worn parts.¦Reinige und prüfe verschlissene Teile.¦Limpia y revisa piezas gastadas.¦Rens og kontrollér slidte dele.
+Riding position¦Sitzposition¦Posición sobre la bicicleta¦Kørestilling
+Prioritise a comfortable sustainable position.¦Eine bequeme, dauerhaft haltbare Position bevorzugen.¦Prioriza una posición cómoda y sostenible.¦Prioritér en behagelig, holdbar position.
+Suggested priority¦Empfohlene Priorität¦Prioridad sugerida¦Foreslået prioritet
+Budget allocation¦Budgetverteilung¦Distribución del presupuesto¦Budgetfordeling
+What to check¦Was zu prüfen ist¦Qué comprobar¦Hvad skal kontrolleres
+Smart Trainer Finder¦Smart-Trainer-Finder¦Buscador de rodillos inteligentes¦Find hometrainer
+Compare the two supported direct-drive trainers against your axle, drivetrain and actual shop offers.¦Vergleiche die zwei unterstützten Direktantriebstrainer anhand von Achse, Antrieb und echten Angeboten.¦Compara los dos rodillos de transmisión directa admitidos con tu eje, transmisión y ofertas reales.¦Sammenlign de to understøttede direct-drive-hometrainere ud fra aksel, geargruppe og konkrete tilbud.
+Required freehub¦Benötigter Freilauf¦Núcleo necesario¦Nødvendigt kassettehus
+Other cassette¦Andere Kassette¦Otro casete¦Anden kassette
+CORE 2 total offer (incl. required parts)¦CORE 2 Gesamtangebot (inkl. nötiger Teile)¦Oferta total CORE 2 (con piezas necesarias)¦CORE 2 samlet tilbud (inkl. nødvendige dele)
+Suito-T total offer (incl. required parts)¦Suito-T Gesamtangebot (inkl. nötiger Teile)¦Oferta total Suito-T (con piezas necesarias)¦Suito-T samlet tilbud (inkl. nødvendige dele)
+Find trainers¦Trainer finden¦Buscar rodillos¦Find hometrainere
+Enter your bike details and actual offers if you have them.¦Gib Raddaten und vorhandene Angebote ein.¦Introduce los datos de tu bicicleta y ofertas reales si las tienes.¦Indtast cyklens oplysninger og konkrete tilbud, hvis du har dem.
+Compatibility is conditional on the exact bike, axle, freehub, cassette, derailleur and bundle. Prices are your own offers, not live shop prices. Check manufacturer specifications before buying.¦Kompatibilität hängt von Rad, Achse, Freilauf, Kassette, Schaltwerk und Paket ab. Preise sind deine Angebote, keine Live-Shoppreise. Prüfe die Herstellerangaben vor dem Kauf.¦La compatibilidad depende de bicicleta, eje, núcleo, casete, cambio y paquete exactos. Los precios son tus ofertas, no precios actuales de tiendas. Comprueba las especificaciones del fabricante antes de comprar.¦Kompatibilitet afhænger af præcis cykel, aksel, kassettehus, kassette, bagskifter og pakke. Priserne er dine tilbud, ikke livepriser. Tjek producentens specifikationer før køb.
+Exact fit unverified¦Genaue Passform ungeprüft¦Ajuste exacto sin verificar¦Præcis pasform ikke bekræftet
+Check exact fit¦Genaue Passform prüfen¦Comprobar ajuste exacto¦Tjek præcis pasform
+Verify available freehub¦Verfügbaren Freilauf prüfen¦Verificar núcleo disponible¦Kontrollér tilgængeligt kassettehus
+Selected cassette exceeds derailleur capacity¦Gewählte Kassette überschreitet Schaltwerkskapazität¦El casete excede la capacidad del cambio¦Valgt kassette overskrider bagskifterens kapacitet
+Verify cassette and freehub against your exact drivetrain.¦Kassette und Freilauf für deinen Antrieb prüfen.¦Verifica casete y núcleo con tu transmisión exacta.¦Kontrollér kassette og kassettehus mod din geargruppe.
+Within budget¦Im Budget¦Dentro del presupuesto¦Inden for budget
+Over budget¦Über Budget¦Fuera del presupuesto¦Over budget
+Offer not entered¦Kein Angebot eingegeben¦Sin oferta introducida¦Tilbud ikke indtastet
+Trainer¦Trainer¦Rodillo¦Hometrainer
+Fit assessment¦Passformbewertung¦Evaluación de ajuste¦Kompatibilitetsvurdering
+Hardware checks¦Hardware-Prüfung¦Comprobación de componentes¦Udstyrskontrol
+Budget¦Budget¦Presupuesto¦Budget
+Check the input values and try again.¦Prüfe die Eingaben und versuche es erneut.¦Comprueba los valores e inténtalo de nuevo.¦Kontrollér værdierne, og prøv igen.
+How to import ZWO workouts¦ZWO-Workouts importieren¦Cómo importar sesiones ZWO¦Sådan importerer du ZWO-træninger
+Each ride has a ZWO download with power targets based on FTP. Check the FTP in Zwift before riding.¦Jede Fahrt hat einen ZWO-Download mit FTP-basierten Zielen. Prüfe deine FTP in Zwift vor dem Training.¦Cada sesión incluye una descarga ZWO con objetivos de potencia basados en FTP. Comprueba tu FTP en Zwift antes de entrenar.¦Hvert pas har en ZWO-download med FTP-baserede wattmål. Kontrollér din FTP i Zwift før træning.
+Weekly training minutes¦Wöchentliche Trainingsminuten¦Minutos de entrenamiento semanales¦Træningsminutter pr. uge
+Download ZWO¦ZWO herunterladen¦Descargar ZWO¦Hent ZWO
+Calculate FTP to carry the result to your other tools in this browser session.¦Berechne die FTP, um das Ergebnis in dieser Browsersitzung in anderen Tools zu übernehmen.¦Calcula el FTP para reutilizarlo en otras herramientas de esta sesión.¦Beregn FTP for at overføre resultatet til de andre værktøjer i denne browsersession.
+FTP carried to the other tools in this browser session.¦FTP wurde in dieser Browsersitzung für andere Tools übernommen.¦FTP transferido a otras herramientas en esta sesión.¦FTP overført til de andre værktøjer i denne browsersession.
+FTP cannot be carried to other tools (outside the supported range or storage unavailable).¦FTP kann nicht übernommen werden (außerhalb des Bereichs oder Speicher nicht verfügbar).¦El FTP no se puede transferir (fuera de rango o almacenamiento no disponible).¦FTP kan ikke overføres (uden for intervallet eller browserlager ikke tilgængeligt).
+Bars show upper boundaries relative to 150% FTP. Zone 6 is open-ended and Zone 7 has no FTP target.¦Balken zeigen Obergrenzen relativ zu 150 % FTP. Zone 6 ist nach oben offen; Zone 7 hat kein FTP-Ziel.¦Las barras muestran límites superiores respecto al 150 % del FTP. La zona 6 no tiene límite superior y la zona 7 no tiene objetivo FTP.¦Søjlerne viser øvre grænser relativt til 150 % FTP. Zone 6 har ingen øvre grænse, og zone 7 har intet FTP-mål.
+Check the highlighted field. Enter a value within the permitted range.¦Prüfe das markierte Feld. Gib einen Wert im zulässigen Bereich ein.¦Revisa el campo marcado. Introduce un valor dentro del intervalo permitido.¦Kontrollér det markerede felt. Indtast en værdi inden for det tilladte interval.
+Training and performance¦Training und Leistung¦Entrenamiento y rendimiento¦Træning og performance
+Equipment and compatibility¦Ausrüstung und Kompatibilität¦Equipo y compatibilidad¦Udstyr og kompatibilitet
+Guides and advice¦Ratgeber und Tipps¦Guías y consejos¦Guider og rådgivning
+Explore equipment guides¦Ausrüstungsratgeber entdecken¦Explorar guías de equipo¦Se udstyrsguider
+Quick calculators¦Schnellrechner¦Calculadoras rápidas¦Hurtige beregnere
+Your personal cycling setup¦Dein persönliches Cycling Setup¦Tu configuración personal de ciclismo¦Dit personlige cykelsetup
+Save your FTP, weight and equipment once, then reuse them in the calculators.¦Speichere FTP, Gewicht und Ausrüstung einmal und nutze sie in den Rechnern.¦Guarda FTP, peso y equipo una vez para reutilizarlos en las calculadoras.¦Gem FTP, vægt og udstyr én gang, og genbrug dem i beregnerne.
+Set up your profile¦Profil einrichten¦Configurar perfil¦Opsæt din profil
+Home¦Startseite¦Inicio¦Forside
+
+How it works¦So funktioniert es¦Cómo funciona¦Sådan virker det
+Before you use the result¦Vor der Nutzung des Ergebnisses¦Antes de usar el resultado¦Før du bruger resultatet
+Related tools¦Verwandte Tools¦Herramientas relacionadas¦Relaterede værktøjer
+Breadcrumb¦Brotkrumennavigation¦Ruta de navegación¦Brødkrummesti
+
+I confirmed the reference matches this tyre, rim, surface and load distribution.¦Ich habe bestätigt, dass die Referenz zu Reifen, Felge, Fahrbahn und Lastverteilung passt.¦He confirmado que la referencia corresponde a este neumático, llanta, superficie y distribución de carga.¦Jeg har bekræftet, at referencen passer til dette dæk, fælg, underlag og vægtfordeling.
+
+Check current offer¦Aktuelles Angebot prüfen¦Consultar oferta actual¦Se aktuelt tilbud
+Shop offer¦Shop-Angebot¦Oferta de tienda¦Butikstilbud
+No offer¦Kein Angebot¦Sin oferta¦Intet tilbud
+We may earn a commission from affiliate links. Prices and availability are set by the retailer.¦Wir können eine Provision aus Affiliate-Links erhalten. Preise und Verfügbarkeit bestimmt der Händler.¦Podemos recibir una comisión por enlaces de afiliados. El comercio fija precios y disponibilidad.¦Vi kan modtage provision fra affiliatelinks. Priser og tilgængelighed fastsættes af forhandleren.
+
+Your stored FTP is outside the training plan's supported range. Enter an FTP between 60 and 650 W.¦Deine gespeicherte FTP liegt außerhalb des Bereichs des Trainingsplans. Gib eine FTP zwischen 60 und 650 W ein.¦Tu FTP guardado está fuera del intervalo del plan. Introduce un FTP entre 60 y 650 W.¦Din gemte FTP ligger uden for træningsplanens interval. Indtast en FTP mellem 60 og 650 W.
+
+Download all ZWO (ZIP)¦Alle ZWO herunterladen (ZIP)¦Descargar todos los ZWO (ZIP)¦Hent alle ZWO (ZIP)
 `;
