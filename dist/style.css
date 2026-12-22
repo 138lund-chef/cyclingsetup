@@ -212,3 +212,32 @@ tbody tr:last-child > * { border-bottom:0; }
 .reference-confirm span { font-size:.88rem; font-weight:550; }
 .home-section h3,.section-head h1,.tool-panel h2 { overflow-wrap:anywhere; }
 @media(max-width:740px) { .tool-panel form button { max-width:100%; overflow-wrap:anywhere; } }
+
+
+/* Compact home navigation; other pages retain their existing layouts. */
+.home-page .hero-inner { min-height:340px; padding-block:44px; }
+.home-page .hero h1 { margin-top:0; font-size:clamp(2.35rem,5vw,4.2rem); }
+.home-page .hero-copy { margin:16px 0 20px; }
+.home-overview { padding-block:32px 42px; }
+.home-overview h2 { font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:18px; }
+.home-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.home-choice { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; padding:19px 22px; background:#fcfdf9; border:1px solid var(--line); border-radius:12px; text-decoration:none; transition:background .15s,border-color .15s; }
+.home-choice:hover { background:#e2edda; border-color:#78987c; }
+.home-choice > span:first-child { min-width:0; display:grid; gap:3px; }
+.home-choice strong { font-size:1.2rem; line-height:1.2; overflow-wrap:anywhere; }
+.home-choice > span:first-child > span { color:var(--muted); font-size:.92rem; }
+.home-arrow { color:var(--green); font-size:1.35rem; flex-shrink:0; }
+.home-directory { margin-top:20px; border-top:1px solid var(--line); padding-top:14px; }
+.home-directory summary { cursor:pointer; font-weight:650; color:var(--green); padding-block:7px; }
+.home-directory ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 22px; padding-left:20px; }
+.home-directory li { padding-block:5px; }
+.home-directory a { overflow-wrap:anywhere; text-underline-offset:3px; }
+@media(max-width:740px) {
+  .home-page .hero-inner { min-height:285px; padding-block:30px; }
+  .home-overview { padding-block:24px 32px; }
+  .home-choice { padding:15px; }
+}
+@media(max-width:480px) {
+  .home-choices,.home-directory ul { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .home-choice { padding:14px 16px; }
+}
