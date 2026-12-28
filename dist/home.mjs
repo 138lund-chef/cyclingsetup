@@ -8,3 +8,35 @@ if (tools.has(fragment) || fragment === "guides") {
   if (fragment !== "guides" && fragment !== "tools") target.hash = fragment;
   location.replace(target);
 }
+
+
+// Decorative motion is opt-in on reduced-motion/data-saving devices.
+const video = document.querySelector(".hero-video");
+const toggle = document.querySelector(".hero-video-toggle");
+if (video && toggle) {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const saveData = navigator.connection?.saveData === true;
+  let wantsMotion = !reduced.matches && !saveData;
+  let inView = true;
+  const refresh = () => {
+    toggle.textContent = wantsMotion && !video.paused ? toggle.dataset.pause : toggle.dataset.play;
+  };
+  const sync = async () => {
+    if (!wantsMotion || !inView || document.hidden) { video.pause(); refresh(); return; }
+    if (!video.src) video.src = video.dataset.src;
+    try { await video.play(); } catch { wantsMotion = false; }
+    refresh();
+  };
+  video.addEventListener("play", refresh);
+  video.addEventListener("pause", refresh);
+  video.addEventListener("error", () => { wantsMotion = false; video.removeAttribute("src"); video.load(); toggle.hidden = true; }, {once:true});
+  if (video.canPlayType("video/mp4")) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => { wantsMotion = !wantsMotion; sync(); });
+    reduced.addEventListener("change", event => { if (event.matches) { wantsMotion = false; sync(); } });
+    document.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }, {threshold:0.1}).observe(video);
+    } else sync();
+  }
+}

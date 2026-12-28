@@ -288,3 +288,37 @@ window.addEventListener("popstate",() => mount(currentTool() ?? defaultTool));
 const initialTool = currentTool();
 mount(initialTool ?? defaultTool);
 if (initialTool) requestAnimationFrame(() => panel.scrollIntoView({block:"start",behavior:"instant"}));
+
+// Keep the calculator in focus. Original explanatory sections remain in the DOM,
+// with native disclosure controls so readers can choose when to see the detail.
+const main = document.querySelector("main");
+const guideSections = [...main.querySelectorAll(":scope > section.guide-content")];
+if (guideSections.length) {
+  const disclosure = document.createElement("details");
+  disclosure.className = "wrap tool-details";
+  const summary = document.createElement("summary");
+  summary.textContent = translate(panel.dataset.initialTool ? "Calculation details" : "How to use the tools");
+  disclosure.append(summary);
+  guideSections[0].before(disclosure);
+  for (const section of guideSections) disclosure.append(section);
+}
+const sidebar = document.querySelector(".tool-grid > .selector");
+if (sidebar && panel.dataset.initialTool) {
+  const mobile = matchMedia("(max-width:740px)");
+  const disclosure = document.createElement("details");
+  disclosure.className = "tool-mobile-menu";
+  const summary = document.createElement("summary");
+  summary.textContent = translate("More cycling tools");
+  disclosure.append(summary);
+  function updateToolMenu() {
+    if (mobile.matches && !disclosure.isConnected) {
+      panel.after(disclosure);
+      disclosure.append(sidebar);
+    } else if (!mobile.matches && disclosure.isConnected) {
+      panel.before(sidebar);
+      disclosure.remove();
+    }
+  }
+  mobile.addEventListener("change", updateToolMenu);
+  updateToolMenu();
+}

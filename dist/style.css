@@ -247,3 +247,39 @@ tbody tr:last-child > * { border-bottom:0; }
 .tool-share button:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
 .tool-share input:not([hidden]) { flex:1 1 100%; min-width:0; width:100%; }
 .tool-share span { font-size:.9rem; color:var(--muted); }
+
+/* Original, stripped-back chain-link mark; no external logo asset. */
+.brand { gap:8px; font-size:1.04rem; letter-spacing:-.05em; }
+.mark { position:relative; flex:none; width:31px; height:26px; padding:0; border-radius:0; background:none; transform:rotate(-35deg); }
+.mark i { display:none; }
+.mark::before,.mark::after { content:""; position:absolute; top:6px; width:18px; height:13px; border:2.5px solid var(--green); border-radius:8px; }
+.mark::before { left:0; }
+.mark::after { right:0; }
+.home-page .hero { position:relative; isolation:isolate; overflow:hidden; background:#14221d url("/road-cycling-video-poster.webp") center center/cover no-repeat; }
+.hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; z-index:-2; }
+.home-page .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,29,21,.94) 0%,rgba(13,29,21,.82) 23%,rgba(13,29,21,.36) 51%,rgba(13,29,21,.10) 100%); z-index:-1; pointer-events:none; }
+.home-page .hero-inner { min-height:440px; padding-block:50px 66px; }
+.home-page .hero-inner > div { max-width:475px; }
+.home-page .hero h1 { font-size:clamp(2.4rem,5vw,4.2rem); }
+.hero-video-toggle { position:absolute; bottom:14px; right:18px; border:1px solid rgba(255,255,255,.55); border-radius:6px; background:rgba(15,28,21,.82); color:white; padding:7px 12px; font-size:.8rem; }
+.hero-video-toggle:focus-visible { outline-color:white; }
+.home-choices { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.home-choice { min-height:78px; padding:15px 16px; }
+.home-choice strong { font-size:1.05rem; }
+.home-choice > span:first-child > span { font-size:.84rem; }
+.tool-details { margin-bottom:28px; border:1px solid var(--line); background:#fcfdf9; border-radius:10px; }
+.tool-details > summary,.tool-mobile-menu > summary { cursor:pointer; padding:15px 18px; font-weight:700; color:var(--green); }
+.tool-details > section.guide-content { width:calc(100% - 36px); padding-block:12px 26px; }
+.tool-mobile-menu { border:1px solid var(--line); border-radius:10px; background:#fcfdf9; }
+.tool-mobile-menu .selector { border:0; border-top:1px solid var(--line); border-radius:0; }
+@media(max-width:900px) { .home-choices { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:740px) {
+  .home-page .hero-inner { min-height:345px; padding-block:28px 65px; }
+  .home-page .hero::after { background:linear-gradient(90deg,rgba(13,29,21,.92) 0%,rgba(13,29,21,.72) 43%,rgba(13,29,21,.26) 100%); }
+  .hero-video { object-position:58% center; }
+  .home-choices { gap:8px; }
+  .home-choice { min-height:70px; padding:11px 12px; }
+  .home-choice strong { font-size:.95rem; }
+  .hero-video-toggle { font-size:.75rem; right:12px; bottom:10px; }
+}
+@media(max-width:340px) { .home-choices { grid-template-columns:1fr; } }

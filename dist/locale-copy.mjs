@@ -579,4 +579,7 @@ Copy tool link¦Tool-Link kopieren¦Copiar enlace de la herramienta¦Kopiér lin
 Tool link¦Tool-Link¦Enlace de la herramienta¦Link til værktøjet
 Link copied.¦Link kopiert.¦Enlace copiado.¦Link kopieret.
 Copy the selected link.¦Kopiere den ausgewählten Link.¦Copia el enlace seleccionado.¦Kopiér det markerede link.
+How to use the tools¦So nutzt du die Tools¦Cómo usar las herramientas¦Sådan bruger du værktøjerne
+Calculation details¦Details zur Berechnung¦Detalles del cálculo¦Om beregningen
+More cycling tools¦Weitere Rennrad-Tools¦Más herramientas de ciclismo¦Flere cykelværktøjer
 `;
