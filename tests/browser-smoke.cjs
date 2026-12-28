@@ -38,7 +38,8 @@ const assert=require('node:assert/strict');
    await visit(lang+'sram-cassette-compatibility-checker');assert.equal(await input('freehub').inputValue(),'xdr');await submit();assert.ok((await result()).length>20);
    await visit(lang+'smart-trainer-comparison');assert.equal(await p.locator('.result table tbody tr').count(),7);
    await visit(lang+'my-cycling-setup');assert.equal(await input('bike').inputValue(),'<img src=x onerror=alert(1)>');await form().locator('[data-clear-profile]').click();assert.equal(await p.evaluate(()=>localStorage.getItem('cycling-setup.profile.v1')),null);
-   await visit(lang);assert.equal(await p.locator('.home-choice').count(),4);
+   await visit(lang);assert.equal(await p.locator('.home-link-list a').count(),4);
+   await p.locator('#quick-watts').fill('300');await p.locator('#quick-ftp button').click();assert.equal(await p.locator('#quick-ftp-result').innerText(),'285 W');
    await visit(lang+'tools');assert.equal(await p.locator('#tool-workflows ~ h3').count(),3);
    console.log(lang||'en','OK');
  }

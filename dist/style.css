@@ -283,3 +283,31 @@ tbody tr:last-child > * { border-bottom:0; }
   .hero-video-toggle { font-size:.75rem; right:12px; bottom:10px; }
 }
 @media(max-width:340px) { .home-choices { grid-template-columns:1fr; } }
+
+/* The homepage starts with a working calculator, not a row of category cards. */
+.home-page .hero-video { object-position:50% 12%; }
+.home-page .hero { background-position:50% 12%; }
+.home-tool-spotlight { display:grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,6vw,80px); align-items:start; }
+.home-ftp { padding:24px; background:#e4ecdf; border-radius:14px; border:1px solid #d2dece; }
+.home-ftp h2,.home-tool-links h2 { font-size:clamp(1.45rem,2.7vw,2rem); margin:0 0 14px; }
+#quick-ftp { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; align-items:end; }
+#quick-ftp button { justify-self:stretch; }
+#quick-ftp input { min-width:0; }
+.home-ftp-result { display:flex; align-items:baseline; gap:10px; justify-content:space-between; margin-block:14px 6px; border-top:1px solid #c6d3c3; padding-top:12px; }
+.home-ftp-result span { font-size:.9rem; font-weight:650; color:var(--green); }
+#quick-ftp-result { font-size:2rem; font-weight:780; letter-spacing:-.04em; font-variant-numeric:tabular-nums; color:var(--green); }
+.home-ftp-more { color:var(--green); font-size:.88rem; font-weight:650; text-underline-offset:3px; }
+.home-tool-links { padding-block:7px; }
+.home-link-list { border-top:1px solid var(--line); }
+.home-link-list a { display:flex; align-items:center; justify-content:space-between; gap:12px; text-decoration:none; padding:13px 0; border-bottom:1px solid var(--line); font-weight:650; }
+.home-link-list a:hover { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+.home-link-list a span:last-child { color:var(--green); font-size:1.15rem; }
+.home-overview .home-directory { margin-top:20px; }
+@media(max-width:740px) {
+  .home-page .hero-video { object-position:68% 12%; }
+  .home-page .hero { background-position:68% 12%; }
+  .home-tool-spotlight { grid-template-columns:1fr; gap:22px; }
+  .home-ftp { padding:18px; }
+  .home-tool-links { padding:0; }
+}
+@media(max-width:360px) { #quick-ftp { grid-template-columns:1fr; } }

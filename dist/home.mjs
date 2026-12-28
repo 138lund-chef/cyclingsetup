@@ -1,4 +1,5 @@
 import "./i18n.mjs";
+import { estimateFtp } from "./calculations.mjs";
 
 const tools = new Set(["tools", "ftp", "power-weight", "power-zones", "plan", "cassette", "trainers", "gearing", "profile", "pressure", "climbing", "upgrades", "finder"]);
 const fragment = location.hash.slice(1);
@@ -39,4 +40,17 @@ if (video && toggle) {
       new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }, {threshold:0.1}).observe(video);
     } else sync();
   }
+}
+
+// A real calculation on the home page, using the same formula and input bounds as the full tool.
+const quickFtp = document.querySelector("#quick-ftp");
+if (quickFtp) {
+  const watts = quickFtp.querySelector("#quick-watts");
+  const result = document.querySelector("#quick-ftp-result");
+  quickFtp.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!watts.checkValidity()) return;
+    result.value = Math.round(estimateFtp(Number(watts.value))) + " W";
+  });
+  watts.addEventListener("input", () => { result.value = "— W"; });
 }

@@ -13,7 +13,9 @@ for lang in ("en","de","es","da"):
         assert (d/video.get(attr).lstrip("/")).is_file()
     button=doc.xpath("//button[@aria-controls='hero-video']")[0]
     assert button.get("data-play") and button.get("data-pause") and "hidden" in button.attrib
-    assert len(doc.xpath("//*[contains(concat(' ',normalize-space(@class),' '),' home-choice ')]"))==4
+    assert len(doc.xpath("//form[@id='quick-ftp']"))==1
+    assert len(doc.xpath("//div[@class='home-link-list']/a"))==4
+    assert doc.xpath("//output[@id='quick-ftp-result']")
     assert len(doc.xpath("//div[@class='hero-actions']/a"))==1
     assert doc.xpath("//footer//a[contains(@href,'pexels.com/video/')]")
 assert (d/"road-cycling-hero.mp4").stat().st_size<750_000

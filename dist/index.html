@@ -31,13 +31,22 @@
           <div class="hero-actions"><a href="/tools" class="button">Explore the tools</a></div></div>
       </div>
     </section>
-    <section class="wrap home-overview" aria-labelledby="home-choices-title">
-      <h2 id="home-choices-title">What would you like to do?</h2>
-      <div class="home-choices">
-        <a class="home-choice" href="/cycling-training-plan-builder"><span><strong>Training plan</strong></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/tools"><span><strong>Calculators</strong><span>FTP, watt/kg and zones</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/bike-upgrade-finder"><span><strong>Equipment</strong></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/guides"><span><strong>Guides</strong></span><span class="home-arrow" aria-hidden="true">→</span></a>
+    <section class="wrap home-overview" aria-labelledby="quick-ftp-title">
+      <div class="home-tool-spotlight">
+        <div class="home-ftp">
+          <h2 id="quick-ftp-title">Calculate your FTP</h2>
+          <form id="quick-ftp" action="/ftp-calculator">
+            <label class="field" for="quick-watts">20-minute average power (W)<input id="quick-watts" type="number" inputmode="decimal" min="1" max="2000" step="0.1" required placeholder="260"></label>
+            <button type="submit" class="button">Calculate</button>
+          </form>
+          <noscript><a href="/ftp-calculator">Calculate your FTP</a></noscript>
+          <div class="home-ftp-result"><span>Estimated FTP</span><output id="quick-ftp-result" for="quick-watts" aria-live="polite">— W</output></div>
+          <a class="home-ftp-more" href="/ftp-calculator">More about FTP <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-tool-links" aria-labelledby="home-tool-links-title">
+          <h2 id="home-tool-links-title">Explore more tools</h2>
+          <div class="home-link-list"><a href="/cycling-training-zone-calculator"><span>Training zones</span><span aria-hidden="true">→</span></a><a href="/cycling-training-plan-builder"><span>Training plan</span><span aria-hidden="true">→</span></a><a href="/bike-upgrade-finder"><span>Bike equipment</span><span aria-hidden="true">→</span></a><a href="/tools"><span>All cycling tools</span><span aria-hidden="true">→</span></a></div>
+        </div>
       </div>
       <details class="home-directory">
         <summary>All tools and guides</summary>
@@ -63,7 +72,7 @@
   </main>
   <footer class="wrap footer">
     <span>Cycling Setup</span>
-    <a href="/about">About Cycling Setup</a><a href="https://www.pexels.com/video/aerial-video-of-cyclist-on-a-country-road-5790257/">Video: Pavel Danilyuk / Pexels</a>
+    <a href="/about">About Cycling Setup</a><a href="https://www.pexels.com/video/three-cyclists-on-road-5790075/">Video: Pavel Danilyuk / Pexels</a>
     <a href="/privacy">Privacy &amp; cookies</a>
   <nav class="language-links" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="page">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/da/" hreflang="da" lang="da">Dansk</a></nav></footer>
   <!-- Cloudflare Web Analytics -->
