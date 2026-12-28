@@ -575,4 +575,8 @@ We may earn a commission from affiliate links. Prices and availability are set b
 Your stored FTP is outside the training plan's supported range. Enter an FTP between 60 and 650 W.¦Deine gespeicherte FTP liegt außerhalb des Bereichs des Trainingsplans. Gib eine FTP zwischen 60 und 650 W ein.¦Tu FTP guardado está fuera del intervalo del plan. Introduce un FTP entre 60 y 650 W.¦Din gemte FTP ligger uden for træningsplanens interval. Indtast en FTP mellem 60 og 650 W.
 
 Download all ZWO (ZIP)¦Alle ZWO herunterladen (ZIP)¦Descargar todos los ZWO (ZIP)¦Hent alle ZWO (ZIP)
+Copy tool link¦Tool-Link kopieren¦Copiar enlace de la herramienta¦Kopiér link til værktøjet
+Tool link¦Tool-Link¦Enlace de la herramienta¦Link til værktøjet
+Link copied.¦Link kopiert.¦Enlace copiado.¦Link kopieret.
+Copy the selected link.¦Kopiere den ausgewählten Link.¦Copia el enlace seleccionado.¦Kopiér det markerede link.
 `;

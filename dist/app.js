@@ -5,6 +5,7 @@ import { estimateFtp, powerToWeight, powerZones, cassetteCompatibility, gearSpee
 
 import { getProfile, getFtp, rememberFtp } from "./profile.mjs";
 import { extraTools } from "./extra-tools.mjs";
+import { toolShareUrl } from "./share-tool.mjs";
 import { affiliateLink, affiliateDisclosure } from "./affiliate-links.mjs";
 
 const links = [...document.querySelectorAll("[data-tool]")];
@@ -203,6 +204,37 @@ function mount(id, focusHeading = false) {
   if(id==="trainers"&&["core2","suito"].includes(profile.trainer)){
     form.elements.first.value=profile.trainer;
     form.elements.second.value=profile.trainer==="core2"?"suito":"core2";
+  }
+  const selectedLink = links.find(link => link.dataset.tool === id);
+  const shareUrl = selectedLink ? toolShareUrl(selectedLink.href) : null;
+  if (shareUrl) {
+    const share = document.createElement("div");
+    share.className = "tool-share";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = translate("Copy tool link");
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    const manual = document.createElement("input");
+    manual.type = "url";
+    manual.readOnly = true;
+    manual.hidden = true;
+    manual.value = shareUrl;
+    manual.setAttribute("aria-label", translate("Tool link"));
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        status.textContent = translate("Link copied.");
+        manual.hidden = true;
+      } catch {
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+        status.textContent = translate("Copy the selected link.");
+      }
+    });
+    share.append(button, status, manual);
+    panel.append(share);
   }
   const validation = document.createElement("p");
   validation.className="validation-message";validation.setAttribute("role","alert");validation.hidden=true;
