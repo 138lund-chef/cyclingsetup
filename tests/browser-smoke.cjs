@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
  const base=process.env.PREVIEW_BASE_URL || 'http://127.0.0.1:8790/';
  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1366,height:900}});
  await context.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+ await context.grantPermissions(['clipboard-read','clipboard-write']);
  const p=await context.newPage(); const errors=[];
  p.on('pageerror',err=>errors.push(err.message));
  const visit=async(slug)=>{const response=await p.goto(base+slug);assert.equal(response.status(),200,slug); if(slug&&!slug.endsWith('/'))await p.waitForSelector('#active-title');};
@@ -15,6 +16,9 @@ const assert=require('node:assert/strict');
  for(const lang of ['','de/','es/','da/']){
    await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()}).catch(()=>{});
    await visit(lang+'ftp-calculator');await input('watts').fill('300');await submit();assert.match(await result(),/285 W/);
+   await p.locator('.tool-share button').click();
+   await p.waitForFunction(()=>document.querySelector('.tool-share [role=status]').textContent.length>0);
+   assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'https://cyclingsetup.com/'+lang+'ftp-calculator');
    await input('watts').fill('0');await submit();assert.equal(await p.locator('.validation-message').isVisible(),true);assert.equal(await input('watts').getAttribute('aria-invalid'),'true');
    await input('watts').fill('300');await submit();
    await visit(lang+'cycling-training-zone-calculator');assert.equal(await input('ftp').inputValue(),'285');assert.equal(await p.locator('.zone-row').count(),7);
@@ -34,14 +38,16 @@ const assert=require('node:assert/strict');
    await visit(lang+'sram-cassette-compatibility-checker');assert.equal(await input('freehub').inputValue(),'xdr');await submit();assert.ok((await result()).length>20);
    await visit(lang+'smart-trainer-comparison');assert.equal(await p.locator('.result table tbody tr').count(),7);
    await visit(lang+'my-cycling-setup');assert.equal(await input('bike').inputValue(),'<img src=x onerror=alert(1)>');await form().locator('[data-clear-profile]').click();assert.equal(await p.evaluate(()=>localStorage.getItem('cycling-setup.profile.v1')),null);
-   await visit(lang);assert.equal(await p.locator('.home-section').count(),4);
+   await visit(lang);assert.equal(await p.locator('.home-link-list a').count(),4);
+   await p.locator('#quick-watts').fill('300');await p.locator('#quick-ftp button').click();assert.equal(await p.locator('#quick-ftp-result').innerText(),'285 W');
+   await visit(lang+'tools');assert.equal(await p.locator('#tool-workflows ~ h3').count(),3);
    console.log(lang||'en','OK');
  }
  assert.deepEqual(errors,[]);
  await visit('');await p.screenshot({path:require('node:path').join(require('node:os').tmpdir(),'cyclingsetup-desktop.png'),fullPage:true});
  await p.setViewportSize({width:390,height:844});await p.screenshot({path:require('node:path').join(require('node:os').tmpdir(),'cyclingsetup-mobile.png'),fullPage:true});
  for(const lang of ['','de/','es/','da/']){
-   for(const slug of ['', 'cycling-training-zone-calculator','cycling-training-plan-builder','my-cycling-setup','tyre-pressure-calculator','smart-trainer-finder','bike-upgrade-finder','climbing-calculator']){
+   for(const slug of ['', 'tools', 'cycling-training-zone-calculator','cycling-training-plan-builder','my-cycling-setup','tyre-pressure-calculator','smart-trainer-finder','bike-upgrade-finder','climbing-calculator']){
     await visit(lang+slug);let widths=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(widths[0]<=widths[1]+1,`${lang+slug} overflow: ${widths}`);
    }
  }

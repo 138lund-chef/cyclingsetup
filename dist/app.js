@@ -5,6 +5,7 @@ import { estimateFtp, powerToWeight, powerZones, cassetteCompatibility, gearSpee
 
 import { getProfile, getFtp, rememberFtp } from "./profile.mjs";
 import { extraTools } from "./extra-tools.mjs";
+import { toolShareUrl } from "./share-tool.mjs";
 import { affiliateLink, affiliateDisclosure } from "./affiliate-links.mjs";
 
 const links = [...document.querySelectorAll("[data-tool]")];
@@ -204,6 +205,37 @@ function mount(id, focusHeading = false) {
     form.elements.first.value=profile.trainer;
     form.elements.second.value=profile.trainer==="core2"?"suito":"core2";
   }
+  const selectedLink = links.find(link => link.dataset.tool === id);
+  const shareUrl = selectedLink ? toolShareUrl(selectedLink.href) : null;
+  if (shareUrl) {
+    const share = document.createElement("div");
+    share.className = "tool-share";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = translate("Copy tool link");
+    const status = document.createElement("span");
+    status.setAttribute("role", "status");
+    const manual = document.createElement("input");
+    manual.type = "url";
+    manual.readOnly = true;
+    manual.hidden = true;
+    manual.value = shareUrl;
+    manual.setAttribute("aria-label", translate("Tool link"));
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        status.textContent = translate("Link copied.");
+        manual.hidden = true;
+      } catch {
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+        status.textContent = translate("Copy the selected link.");
+      }
+    });
+    share.append(button, status, manual);
+    panel.append(share);
+  }
   const validation = document.createElement("p");
   validation.className="validation-message";validation.setAttribute("role","alert");validation.hidden=true;
   form.after(validation);
@@ -256,3 +288,37 @@ window.addEventListener("popstate",() => mount(currentTool() ?? defaultTool));
 const initialTool = currentTool();
 mount(initialTool ?? defaultTool);
 if (initialTool) requestAnimationFrame(() => panel.scrollIntoView({block:"start",behavior:"instant"}));
+
+// Keep the calculator in focus. Original explanatory sections remain in the DOM,
+// with native disclosure controls so readers can choose when to see the detail.
+const main = document.querySelector("main");
+const guideSections = [...main.querySelectorAll(":scope > section.guide-content")];
+if (guideSections.length) {
+  const disclosure = document.createElement("details");
+  disclosure.className = "wrap tool-details";
+  const summary = document.createElement("summary");
+  summary.textContent = translate(panel.dataset.initialTool ? "Calculation details" : "How to use the tools");
+  disclosure.append(summary);
+  guideSections[0].before(disclosure);
+  for (const section of guideSections) disclosure.append(section);
+}
+const sidebar = document.querySelector(".tool-grid > .selector");
+if (sidebar && panel.dataset.initialTool) {
+  const mobile = matchMedia("(max-width:740px)");
+  const disclosure = document.createElement("details");
+  disclosure.className = "tool-mobile-menu";
+  const summary = document.createElement("summary");
+  summary.textContent = translate("More cycling tools");
+  disclosure.append(summary);
+  function updateToolMenu() {
+    if (mobile.matches && !disclosure.isConnected) {
+      panel.after(disclosure);
+      disclosure.append(sidebar);
+    } else if (!mobile.matches && disclosure.isConnected) {
+      panel.before(sidebar);
+      disclosure.remove();
+    }
+  }
+  mobile.addEventListener("change", updateToolMenu);
+  updateToolMenu();
+}

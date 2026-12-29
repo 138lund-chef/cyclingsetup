@@ -7,11 +7,10 @@
   <meta name="description" content="Herramientas gratis para planes de ciclismo, FTP, vatios por kilogramo, zonas, cassettes SRAM y rodillos.">
   <meta name="theme-color" content="#14221d">
   <title>Cycling Setup | Herramientas para ciclismo de carretera</title>
-  <link rel="preload" as="image" href="/road-cycling-hero-mobile.webp" media="(max-width:740px)">
-  <link rel="preload" as="image" href="/road-cycling-hero.webp" media="(min-width:741px)">
+  <link rel="preload" as="image" href="/road-cycling-video-poster.webp">
   <link rel="stylesheet" href="/style.css">
   <script src="/home.mjs" type="module"></script>
-<link rel="alternate" hreflang="en" href="https://cyclingsetup.com/"><link rel="alternate" hreflang="de" href="https://cyclingsetup.com/de/"><link rel="alternate" hreflang="es" href="https://cyclingsetup.com/es/"><link rel="alternate" hreflang="da" href="https://cyclingsetup.com/da/"><link rel="alternate" hreflang="x-default" href="https://cyclingsetup.com/"><meta property="og:type" content="website"><meta property="og:title" content="Cycling Setup | Herramientas para ciclismo de carretera"><meta property="og:description" content="Herramientas gratis para planes de ciclismo, FTP, vatios por kilogramo, zonas, cassettes SRAM y rodillos."><meta property="og:url" content="https://cyclingsetup.com/es/"><meta property="og:image" content="https://cyclingsetup.com/road-cycling-hero.webp"><meta property="og:site_name" content="Cycling Setup"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://cyclingsetup.com/es/#website", "url": "https://cyclingsetup.com/es/", "name": "Cycling Setup", "inLanguage": "es", "description": "Herramientas gratis para planes de ciclismo, FTP, vatios por kilogramo, zonas, cassettes SRAM y rodillos."}]}</script></head>
+<link rel="alternate" hreflang="en" href="https://cyclingsetup.com/"><link rel="alternate" hreflang="de" href="https://cyclingsetup.com/de/"><link rel="alternate" hreflang="es" href="https://cyclingsetup.com/es/"><link rel="alternate" hreflang="da" href="https://cyclingsetup.com/da/"><link rel="alternate" hreflang="x-default" href="https://cyclingsetup.com/"><meta property="og:type" content="website"><meta property="og:title" content="Cycling Setup | Herramientas para ciclismo de carretera"><meta property="og:description" content="Herramientas gratis para planes de ciclismo, FTP, vatios por kilogramo, zonas, cassettes SRAM y rodillos."><meta property="og:url" content="https://cyclingsetup.com/es/"><meta property="og:image" content="https://cyclingsetup.com/road-cycling-video-poster.webp"><meta property="og:site_name" content="Cycling Setup"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://cyclingsetup.com/es/#website", "url": "https://cyclingsetup.com/es/", "name": "Cycling Setup", "inLanguage": "es", "description": "Herramientas gratis para planes de ciclismo, FTP, vatios por kilogramo, zonas, cassettes SRAM y rodillos."}]}</script></head>
 <body class="home-page">
   <a class="skip" href="#content">Ir al contenido</a>
   <header class="top">
@@ -23,21 +22,31 @@
   </header>
   <main id="content">
     <section class="hero">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="/road-cycling-video-poster.webp" aria-hidden="true" data-src="/road-cycling-hero.mp4"></video>
+      <button class="hero-video-toggle" type="button" aria-controls="hero-video" data-play="Reproducir vídeo" data-pause="Pausar vídeo" hidden>Reproducir vídeo</button>
       <div class="wrap hero-inner">
         <div>
           <h1>Entrena mejor.<br>Pedalea más fuerte.</h1>
           <p class="hero-copy">Herramientas gratis para entrenar y ajustar tu bici.</p>
-          <div class="hero-actions"><a href="/es/tools" class="button">Ver herramientas</a>
-        <a href="/es/my-cycling-setup">Mi configuración de ciclismo</a></div></div>
+          <div class="hero-actions"><a href="/es/tools" class="button">Ver herramientas</a></div></div>
       </div>
     </section>
-    <section class="wrap home-overview" aria-labelledby="home-choices-title">
-      <h2 id="home-choices-title">¿Qué quieres hacer?</h2>
-      <div class="home-choices">
-        <a class="home-choice" href="/es/cycling-training-plan-builder"><span><strong>Plan de entrenamiento</strong><span>Crea tu plan</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/es/tools"><span><strong>Calculadoras</strong><span>FTP, vatios/kg y zonas</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/es/bike-upgrade-finder"><span><strong>Equipamiento</strong><span>Encuentra mejoras</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/es/guides"><span><strong>Guías</strong><span>Consejos de ciclismo</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
+    <section class="wrap home-overview" aria-labelledby="quick-ftp-title">
+      <div class="home-tool-spotlight">
+        <div class="home-ftp">
+          <h2 id="quick-ftp-title">Calcula tu FTP</h2>
+          <form id="quick-ftp" action="/es/ftp-calculator">
+            <label class="field" for="quick-watts">Potencia media en 20 minutos (W)<input id="quick-watts" type="number" inputmode="decimal" min="1" max="2000" step="0.1" required placeholder="260"></label>
+            <button type="submit" class="button">Calcular</button>
+          </form>
+          <noscript><a href="/es/ftp-calculator">Calcula tu FTP</a></noscript>
+          <div class="home-ftp-result"><span>FTP estimado</span><output id="quick-ftp-result" for="quick-watts" aria-live="polite">— W</output></div>
+          <a class="home-ftp-more" href="/es/ftp-calculator">Más sobre FTP <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-tool-links" aria-labelledby="home-tool-links-title">
+          <h2 id="home-tool-links-title">Descubre más herramientas</h2>
+          <div class="home-link-list"><a href="/es/cycling-training-zone-calculator"><span>Zonas de potencia</span><span aria-hidden="true">→</span></a><a href="/es/cycling-training-plan-builder"><span>Plan de entrenamiento</span><span aria-hidden="true">→</span></a><a href="/es/bike-upgrade-finder"><span>Equipamiento ciclista</span><span aria-hidden="true">→</span></a><a href="/es/tools"><span>Todas las herramientas</span><span aria-hidden="true">→</span></a></div>
+        </div>
       </div>
       <details class="home-directory">
         <summary>Todas las herramientas y guías</summary>
@@ -60,7 +69,7 @@
   </main>
   <footer class="wrap footer">
     <span>Cycling Setup</span>
-    <a href="/es/about">Acerca de Cycling Setup</a><span>Imagen de portada generada por IA</span>
+    <a href="/es/about">Acerca de Cycling Setup</a><a href="https://www.pexels.com/video/three-cyclists-on-road-5790075/">Vídeo: Pavel Danilyuk / Pexels</a>
     <a href="/es/privacy">Privacidad y cookies</a>
   <nav class="language-links" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es" aria-current="page">Español</a><a href="/da/" hreflang="da" lang="da">Dansk</a></nav></footer>
   <!-- Cloudflare Web Analytics -->

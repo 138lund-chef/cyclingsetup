@@ -7,11 +7,10 @@
   <meta name="description" content="Kostenlose Rennrad-Tools für Trainingspläne, FTP, Watt pro Kilogramm, Leistungszonen, SRAM-Kassetten und Smart-Trainer.">
   <meta name="theme-color" content="#14221d">
   <title>Cycling Setup | Tools fürs Rennrad</title>
-  <link rel="preload" as="image" href="/road-cycling-hero-mobile.webp" media="(max-width:740px)">
-  <link rel="preload" as="image" href="/road-cycling-hero.webp" media="(min-width:741px)">
+  <link rel="preload" as="image" href="/road-cycling-video-poster.webp">
   <link rel="stylesheet" href="/style.css">
   <script src="/home.mjs" type="module"></script>
-<link rel="alternate" hreflang="en" href="https://cyclingsetup.com/"><link rel="alternate" hreflang="de" href="https://cyclingsetup.com/de/"><link rel="alternate" hreflang="es" href="https://cyclingsetup.com/es/"><link rel="alternate" hreflang="da" href="https://cyclingsetup.com/da/"><link rel="alternate" hreflang="x-default" href="https://cyclingsetup.com/"><meta property="og:type" content="website"><meta property="og:title" content="Cycling Setup | Tools fürs Rennrad"><meta property="og:description" content="Kostenlose Rennrad-Tools für Trainingspläne, FTP, Watt pro Kilogramm, Leistungszonen, SRAM-Kassetten und Smart-Trainer."><meta property="og:url" content="https://cyclingsetup.com/de/"><meta property="og:image" content="https://cyclingsetup.com/road-cycling-hero.webp"><meta property="og:site_name" content="Cycling Setup"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://cyclingsetup.com/de/#website", "url": "https://cyclingsetup.com/de/", "name": "Cycling Setup", "inLanguage": "de", "description": "Kostenlose Rennrad-Tools für Trainingspläne, FTP, Watt pro Kilogramm, Leistungszonen, SRAM-Kassetten und Smart-Trainer."}]}</script></head>
+<link rel="alternate" hreflang="en" href="https://cyclingsetup.com/"><link rel="alternate" hreflang="de" href="https://cyclingsetup.com/de/"><link rel="alternate" hreflang="es" href="https://cyclingsetup.com/es/"><link rel="alternate" hreflang="da" href="https://cyclingsetup.com/da/"><link rel="alternate" hreflang="x-default" href="https://cyclingsetup.com/"><meta property="og:type" content="website"><meta property="og:title" content="Cycling Setup | Tools fürs Rennrad"><meta property="og:description" content="Kostenlose Rennrad-Tools für Trainingspläne, FTP, Watt pro Kilogramm, Leistungszonen, SRAM-Kassetten und Smart-Trainer."><meta property="og:url" content="https://cyclingsetup.com/de/"><meta property="og:image" content="https://cyclingsetup.com/road-cycling-video-poster.webp"><meta property="og:site_name" content="Cycling Setup"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://cyclingsetup.com/de/#website", "url": "https://cyclingsetup.com/de/", "name": "Cycling Setup", "inLanguage": "de", "description": "Kostenlose Rennrad-Tools für Trainingspläne, FTP, Watt pro Kilogramm, Leistungszonen, SRAM-Kassetten und Smart-Trainer."}]}</script></head>
 <body class="home-page">
   <a class="skip" href="#content">Zum Inhalt springen</a>
   <header class="top">
@@ -23,21 +22,31 @@
   </header>
   <main id="content">
     <section class="hero">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="/road-cycling-video-poster.webp" aria-hidden="true" data-src="/road-cycling-hero.mp4"></video>
+      <button class="hero-video-toggle" type="button" aria-controls="hero-video" data-play="Video abspielen" data-pause="Video pausieren" hidden>Video abspielen</button>
       <div class="wrap hero-inner">
         <div>
           <h1>Clever trainieren.<br>Stärker fahren.</h1>
           <p class="hero-copy">Kostenlose Tools für dein Training und Rennrad.</p>
-          <div class="hero-actions"><a href="/de/tools" class="button">Tools ansehen</a>
-        <a href="/de/my-cycling-setup">Mein Cycling Setup</a></div></div>
+          <div class="hero-actions"><a href="/de/tools" class="button">Tools ansehen</a></div></div>
       </div>
     </section>
-    <section class="wrap home-overview" aria-labelledby="home-choices-title">
-      <h2 id="home-choices-title">Was möchtest du tun?</h2>
-      <div class="home-choices">
-        <a class="home-choice" href="/de/cycling-training-plan-builder"><span><strong>Trainingsplan</strong><span>Erstelle deinen Plan</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/de/tools"><span><strong>Rechner</strong><span>FTP, Watt/kg und Zonen</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/de/bike-upgrade-finder"><span><strong>Ausrüstung</strong><span>Finde passende Upgrades</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
-        <a class="home-choice" href="/de/guides"><span><strong>Ratgeber</strong><span>Praktische Rennradtipps</span></span><span class="home-arrow" aria-hidden="true">→</span></a>
+    <section class="wrap home-overview" aria-labelledby="quick-ftp-title">
+      <div class="home-tool-spotlight">
+        <div class="home-ftp">
+          <h2 id="quick-ftp-title">Berechne deine FTP</h2>
+          <form id="quick-ftp" action="/de/ftp-calculator">
+            <label class="field" for="quick-watts">20-Minuten-Durchschnittsleistung (W)<input id="quick-watts" type="number" inputmode="decimal" min="1" max="2000" step="0.1" required placeholder="260"></label>
+            <button type="submit" class="button">Berechnen</button>
+          </form>
+          <noscript><a href="/de/ftp-calculator">Berechne deine FTP</a></noscript>
+          <div class="home-ftp-result"><span>Geschätzte FTP</span><output id="quick-ftp-result" for="quick-watts" aria-live="polite">— W</output></div>
+          <a class="home-ftp-more" href="/de/ftp-calculator">Mehr zur FTP <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-tool-links" aria-labelledby="home-tool-links-title">
+          <h2 id="home-tool-links-title">Weitere Tools entdecken</h2>
+          <div class="home-link-list"><a href="/de/cycling-training-zone-calculator"><span>Leistungszonen</span><span aria-hidden="true">→</span></a><a href="/de/cycling-training-plan-builder"><span>Trainingsplan</span><span aria-hidden="true">→</span></a><a href="/de/bike-upgrade-finder"><span>Rennradausrüstung</span><span aria-hidden="true">→</span></a><a href="/de/tools"><span>Alle Rennrad-Tools</span><span aria-hidden="true">→</span></a></div>
+        </div>
       </div>
       <details class="home-directory">
         <summary>Alle Tools und Ratgeber</summary>
@@ -60,7 +69,7 @@
   </main>
   <footer class="wrap footer">
     <span>Cycling Setup</span>
-    <a href="/de/about">Über Cycling Setup</a><span>KI-generiertes Titelbild</span>
+    <a href="/de/about">Über Cycling Setup</a><a href="https://www.pexels.com/video/three-cyclists-on-road-5790075/">Video: Pavel Danilyuk / Pexels</a>
     <a href="/de/privacy">Datenschutz und Cookies</a>
   <nav class="language-links" aria-label="Sprache"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/da/" hreflang="da" lang="da">Dansk</a></nav></footer>
   <!-- Cloudflare Web Analytics -->
